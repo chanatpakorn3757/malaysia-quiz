@@ -1,99 +1,373 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz: อิทธิพลวัฒนธรรมต่างชาติในมาเลเซีย</title>
-    <style>
-        :root {
-            --primary: #0032A0;
-            --secondary: #CC0001;
-            --accent: #FFCC00;
-            --bg: #f4f6f9;
-            --card: #ffffff;
-            --text: #1e293b;
-            --correct: #16a34a;
-            --wrong: #dc2626;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-        body { background-color: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
-        .container { background: var(--card); width: 100%; max-width: 650px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; border-top: 8px solid var(--primary); }
-        .header { background: linear-gradient(135deg, var(--primary), #001f66); color: white; padding: 24px 20px; text-align: center; }
-        .header h1 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent); }
-        .header p { font-size: 0.95rem; opacity: 0.9; }
-        .content { padding: 24px; }
-        .setup-group { margin-bottom: 20px; }
-        .setup-group label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 1.05rem; }
-        input[type="text"], select { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; outline: none; }
-        input[type="text"]:focus, select:focus { border-color: var(--primary); }
-        .btn { display: block; width: 100%; padding: 14px; background-color: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-align: center; }
-        .btn:hover { background-color: #002270; }
-        .quiz-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; font-weight: bold; font-size: 0.95rem; }
-        .badge { background: var(--accent); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
-        .question-text { font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; line-height: 1.5; }
-        .options-list { display: flex; flex-direction: column; gap: 12px; }
-        .option-btn { padding: 14px 16px; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 1rem; cursor: pointer; color: var(--text); }
-        .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
-        .option-btn.correct { background-color: #dcfce7; border-color: var(--correct); color: #14532d; font-weight: bold; }
-        .option-btn.wrong { background-color: #fee2e2; border-color: var(--wrong); color: #7f1d1d; }
-        .explanation-box { margin-top: 18px; padding: 14px; background-color: #f1f5f9; border-left: 5px solid var(--primary); border-radius: 6px; font-size: 0.95rem; line-height: 1.5; display: none; }
-        .next-btn { margin-top: 18px; display: none; background-color: var(--secondary); }
-        .result-box { text-align: center; }
-        .score-circle { width: 140px; height: 140px; border-radius: 50%; background: var(--primary); color: var(--accent); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 20px; border: 6px solid var(--accent); }
-        .score-circle .number { font-size: 2.2rem; font-weight: bold; }
-        .score-circle .label { font-size: 0.9rem; color: white; }
-        .hidden { display: none !important; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+    body { background: #f0f4f8; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #1e293b; }
+    .container { background: #ffffff; max-width: 650px; width: 100%; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #0032a0, #012169); color: white; padding: 25px 20px; text-align: center; border-bottom: 5px solid #ffcc00; }
+    .header h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+    .content { padding: 25px; }
+    .hidden { display: none !important; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    input[type="text"], select { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 20px; }
+    .btn { background: #0032a0; color: white; border: none; padding: 14px 20px; width: 100%; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn:hover { background: #002373; }
+    .progress-bar { background: #e2e8f0; height: 8px; border-radius: 4px; margin-bottom: 15px; overflow: hidden; }
+    .progress-fill { background: #cc0001; height: 100%; width: 0%; transition: 0.3s; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.9rem; color: #64748b; margin-bottom: 15px; font-weight: 600; }
+    .topic-badge { display: inline-block; background: #e0e7ff; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+    .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn { background: #f8fafc; border: 2px solid #cbd5e1; padding: 14px; border-radius: 10px; text-align: left; font-size: 1rem; cursor: pointer; transition: 0.2s; }
+    .option-btn:hover:not(:disabled) { border-color: #0032a0; background: #eff6ff; }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .explanation { margin-top: 15px; padding: 15px; background: #fef9c3; border-left: 4px solid #eab308; border-radius: 6px; font-size: 0.95rem; line-height: 1.5; }
+    .score-box { text-align: center; padding: 20px 0; }
+    .score-circle { width: 120px; height: 120px; border-radius: 50%; background: #0032a0; color: #ffcc00; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 20px; font-size: 2rem; font-weight: 700; border: 4px solid #cc0001; }
+  </style>
 </head>
 <body>
 <div class="container">
-    <div class="header">
-        <h1>🇲🇾 แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</h1>
-        <p>เรียนรู้การผสมผสานทางวัฒนธรรมจากนานาประเทศสู่ดินแดนเสือเหลือง</p>
+  <div class="header">
+    <h1>🇲🇾 แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</h1>
+    <p>เรียนรู้การผสมผสานทางวัฒนธรรมจากนานาประเทศสู่ดินแดนเสือเหลือง</p>
+  </div>
+  <div class="content">
+    <div id="start-screen">
+      <label for="player-name">ชื่อผู้เล่น (สำหรับแสดงผลคะแนนให้ครูและเพื่อนดู):</label>
+      <input type="text" id="player-name" placeholder="กรอกชื่อ-นามสกุล หรือชื่อเล่น...">
+      <label for="question-count">เลือกจำนวนข้อที่ต้องการเล่น:</label>
+      <select id="question-count">
+        <option value="5">5 ข้อ (แบบสั้น)</option>
+        <option value="10" selected>10 ข้อ (มาตรฐาน)</option>
+        <option value="15">15 ข้อ (ครบทุกหัวข้อ)</option>
+      </select>
+      <button class="btn" id="start-btn" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
     </div>
-    <div id="setup-screen" class="content">
-        <div class="setup-group">
-            <label for="player-name">ชื่อผู้เล่น (สำหรับแสดงผลคะแนนให้ครูและเพื่อนดู):</label>
-            <input type="text" id="player-name" placeholder="กรอกชื่อ หรือ เลขที่..." required>
-        </div>
-        <div class="setup-group">
-            <label for="question-count">เลือกจำนวนข้อที่ต้องการเล่น:</label>
-            <select id="question-count">
-                <option value="5">5 ข้อ (ฉบับรวบรัด)</option>
-                <option value="10" selected>10 ข้อ (มาตรฐาน)</option>
-                <option value="15">15 ข้อ (ครบทุกข้อในคลัง)</option>
-            </select>
-        </div>
-        <button class="btn" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
+
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="meta">
+        <span id="question-counter">ข้อที่ 1/10</span>
+        <span id="score-counter">คะแนน: 0</span>
+      </div>
+      <div><span class="topic-badge" id="topic-badge">หมวดหมู่</span></div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="explanation hidden" id="explanation-box"></div>
+      <button class="btn hidden" id="next-btn" style="margin-top: 20px;" onclick="nextQuestion()">ข้อถัดไป ➔</button>
     </div>
-    <div id="quiz-screen" class="content hidden">
-        <div class="quiz-status">
-            <span id="progress-text">ข้อที่ 1 / 10</span>
-            <span class="badge" id="score-text">คะแนน: 0</span>
+
+    <div id="result-screen" class="hidden">
+      <div class="score-box">
+        <h2 id="result-title">สรุปผลคะแนน</h2>
+        <p id="result-player" style="font-size: 1.1rem; font-weight: 600;"></p>
+        <div class="score-circle">
+          <span id="final-score">0/10</span>
         </div>
-        <div class="question-text" id="question-text">คำถามจะแสดงที่นี่...</div>
-        <div class="options-list" id="options-list"></div>
-        <div class="explanation-box" id="explanation-box"></div>
-        <button class="btn next-btn" id="next-btn" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+        <p id="result-feedback" style="margin-bottom: 25px; color: #475569;"></p>
+        <button class="btn" onclick="resetQuiz()">เล่นใหม่อีกครั้ง</button>
+      </div>
     </div>
-    <div id="result-screen" class="content hidden">
-        <div class="result-box">
-            <h2 id="result-player-name" style="margin-bottom: 16px;">สรุปผลคะแนนของ...</h2>
-            <div class="score-circle">
-                <span class="number" id="final-score">0/10</span>
-                <span class="label">คะแนนที่ได้</span>
-            </div>
-            <p id="result-feedback" style="font-size: 1.1rem; margin-bottom: 24px; font-weight: bold;"></p>
-            <button class="btn" onclick="resetQuiz()">เล่นใหม่อีกครั้ง</button>
-        </div>
-    </div>
+  </div>
 </div>
+
 <script>
-    const questionBank = [
-        { question: "วัฒนธรรม 'เปอรานากัน' (Peranakan) หรือกลุ่ม 'บ้าบ๋า-ย่าหยา' (Baba-Nyonya) ในรัฐมะละกาและปีนัง เกิดจากการผสมผสานระหว่างชาวมลายูท้องถิ่นกับชาวต่างชาติกลุ่มใด?", options: ["ชาวจีน", "ชาวโปรตุเกส", "ชาวดัตช์", "ชาวอาหรับ"], answer: 0, explanation: "ชาวเปอรานากันเกิดจากพ่อค้าชาวจีนที่อพยพมาตั้งถิ่นฐานในคาบสมุทรมลายูและแต่งงานกับหญิงชาวมลายูท้องถิ่น จนเกิดเป็นวัฒนธรรมอาหาร การแต่งกาย (ชุดเกอบาย่า) และสถาปัตยกรรมที่เป็นเอกลักษณ์" },
-        { question: "เมนู 'โรตีจาไน' (Roti Canai) และ 'ชาชัก' (Teh Tarik) ที่เป็นอาหารเช้ายอดนิยมของชาวมาเลเซีย ได้รับอิทธิพลมาจากประเทศใด?", options: ["อินโดนีเซีย", "อินเดีย", "อังกฤษ", "ตุรกี"], answer: 1, explanation: "ชาวอินเดียทมิฬมุสลิม (Mamak) ผู้อพยพเข้ามาในมาเลเซีย เป็นผู้นำวัฒนธรรมการทำแป้งโรตีและเทคนิคการชงชาชักมาเผยแพร่จนกลายเป็นอาหารประจำชาติอย่างหนึ่งของมาเลเซีย" },
-        { question: "ศาสนาอิสลามและตัวอักษร 'ยาวี' (Jawi) ที่ใช้เขียนภาษามลายูในอดีต ถูกนำเข้ามาเผยแพร่ในดินแดนมาเลเซียโดยชนชาติใดเป็นหลัก?", options: ["พ่อค้าชาวอาหรับและเปอร์เซีย", "นักเดินเรือชาวสเปน", "มิชชันนารีชาวอังกฤษ", "พ่อค้าชาวญี่ปุ่น"], answer: 0, explanation: "พ่อค้าชาวอาหรับและเปอร์เซียเดินทางเข้ามาค้าขายเครื่องเทศในช่องแคบมะละกาตั้งแต่ศตวรรษที่ 13-14 พร้อมทั้งเผยแพร่ศาสนาอิสลามและนำตัวอักษรอาหรับมาดัดแปลงเป็นอักษรยาวี" },
-        { question: "ชุมชนชาว 'คริสตัง' (Kristang) ในรัฐมะละกา ซึ่งมีภาษาพูดและระบำพื้นเมือง 'บราโย' (Branyo) เป็นเอกลักษณ์ สืบเชื้อสายและรับวัฒนธรรมมาจากชาติตะวันตกใด?", options: ["โปรตุเกส", "ฝรั่งเศส", "อังกฤษ", "เยอรมัน"], answer: 0, explanation: "โปรตุเกสเข้ายึดครองมะละกาในปี ค.ศ. 1511 และสนับสนุนให้ทหารแต่งงานกับชาวพื้นเมือง เกิดเป็นลูกผสมชาวคริสตังที่ยังคงรักษาวัฒนธรรมและภาษาโปรตุเกสโบราณไว้จนถึงปัจจุบัน" },
-        { question: "อาคารประวัติศาสตร์สีแดง 'สตัดธิวส์' (The Stadthuys) ในเมืองมะละกา เป็นมรดกทางสถาปัตยกรรมที่ถูกสร้างขึ้นโดยชาติใด?", options: ["เนเธอร์แลนด์ (ดัตช์)", "โปรตุเกส", "อังกฤษ", "จีน"], answer: 0, explanation: "ชาวดัตช์ (เนเธอร์แลนด์) สร้างอาคาร Stadthuys ขึ้นในปี ค.ศ. 1650 เพื่อใช้เป็นที่ทำการของผู้ว่าการรัฐและรองผู้ว่าการรัฐในยุคที่ดัตช์ปกครองมะละกา" },
-        { question: "เทศกาล 'ไทปูซัม' (Thaipusam) ที่จัดขึ้นอย่างยิ่งใหญ่ ณ ถ้ำบาตู (Batu Caves) ใกล้กรุงกัวลาลัมเปอร์ เป็นประเพณีทางศาสนาที่มาจากประเทศใด?", options: ["อินเดีย", "ศรีลังกา", "เนปาล", "เมียนมา"], answer: 0, explanation: "ไทปูซัมเป็นเทศกาลสำคัญของชาวฮินดูเชื้อสายทมิฬจากอินเดียตอน
- 
+  const allQuestions = [
+    // หมวด 1: วัฒนธรรมอินเดีย
+    {
+      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
+      question: "วัฒนธรรมอินเดีย (ศาสนาพราหมณ์-ฮินดู และพุทธ) เริ่มเข้ามาในคาบสมุทรมลายูในยุคใดและผ่านบุคคลกลุ่มใด?",
+      options: [
+        "คริสต์ศตวรรษที่ 1-5 ผ่านพ่อค้าและพราหมณ์ชาวอินเดีย",
+        "คริสต์ศตวรรษที่ 13-14 ผ่านนักรบมองโกล",
+        "คริสต์ศตวรรษที่ 16 ผ่านนักเดินเรือชาวยุโรป",
+        "คริสต์ศตวรรษที่ 19 ผ่านแรงงานเหมืองแร่"
+      ],
+      answer: 0,
+      explanation: "วัฒนธรรมอินเดียเข้ามาในยุคแรกเริ่มช่วงคริสต์ศตวรรษที่ 1-5 (พ.ศ. 543-1043) ผ่านพ่อค้าและพราหมณ์ชาวอินเดียที่เดินทางมาค้าขาย"
+    },
+    {
+      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
+      question: "ข้อใดคืออิทธิพลของอินเดียด้าน 'ระบบการปกครองและพิธีกรรมในราชสำนัก' ของมาเลเซีย?",
+      options: [
+        "แนวคิดเทวราชา (Divine Kingship) การใช้คำนำหน้า 'Raja' และพิธีบรมราชาภิเษก",
+        "การปกครองระบอบสาธารณรัฐและระบบกฎหมายคอมมอนลอว์",
+        "การจัดตั้งสภาขุนนางแบบตะวันตกและการเลือกตั้งผู้ว่าการรัฐ",
+        "ระบบกงสีและการปกครองโดยสุลต่านแบบอาหรับ"
+      ],
+      answer: 0,
+      explanation: "อินเดียส่งอิทธิพลด้านแนวคิดเทวราชา การใช้คำนำหน้า 'Raja' รวมถึงพิธีบรมราชาภิเษก (Coronation) การใช้น้ำมนต์และเครื่องประกอบพิธี"
+    },
+    {
+      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
+      question: "คำยืมภาษาบาลี-สันสกฤตในภาษามลายูข้อใดมีความหมายตรงกับภาษาไทยว่า 'เวลา' และ 'พิธี'?",
+      options: [
+        "Waktu และ Upacara",
+        "Raja และ Duta",
+        "Negeri และ Raja",
+        "Duta และ Waktu"
+      ],
+      answer: 0,
+      explanation: "ภาษามลายูรับคำยืมจากบาลี-สันสกฤตจำนวนมาก เช่น Raja (ราชา), Duta (ทูต), Waktu (เวลา), Negeri (เมือง), และ Upacara (พิธี)"
+    },
+    {
+      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
+      question: "โบราณสถานแห่งใดในรัฐเกดะห์ (Kedah) ที่สะท้อนถึงอิทธิพลสถาปัตยกรรมแบบฮินดูและพุทธสถานโบราณของอินเดีย?",
+      options: [
+        "โบราณสถานในหุบเขาบูจัง (Bujang Valley Archaeological Site)",
+        "ป้อมปราการอา ฟาโมซา (A Famosa)",
+        "อาคารสตัดธิวส์ (The Stadthuys)",
+        "มัสยิดจาเม็ก (Masjid Jamek)"
+      ],
+      answer: 0,
+      explanation: "โบราณสถานในหุบเขาบูจัง (Bujang Valley) รัฐเกดะห์ เป็นหลักฐานสำคัญของสถาปัตยกรรมแบบฮินดูและพุทธสถานในมาเลเซีย"
+    },
+
+    // หมวด 2: วัฒนธรรมอาหรับ
+    {
+      topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ",
+      question: "ศาสนาอิสลามและวัฒนธรรมอาหรับเข้ามาเจริญรุ่งเรืองถึงขีดสุดในยุคใด และมีเมืองใดเป็นศูนย์กลาง?",
+      options: [
+        "ศตวรรษที่ 13-14 รุ่งเรืองถึงขีดสุดในยุคอาณาจักรสุลต่านแห่งมะละกา",
+        "ศตวรรษที่ 1-5 รุ่งเรืองในยุคอาณาจักรลังกาสุกะ",
+        "ศตวรรษที่ 19 รุ่งเรืองในยุครัฐมลายูภายใต้การปกครองของอังกฤษ",
+        "ศตวรรษที่ 17 รุ่งเรืองในยุคอาณานิคมฮอลันดา"
+      ],
+      answer: 0,
+      explanation: "ศาสนาอิสลามเข้ามาในศตวรรษที่ 13-14 ผ่านการค้าของชาวอาหรับและอินเดียมุสลิม และเจริญรุ่งเรืองถึงขีดสุดในยุคอาณาจักรสุลต่านแห่งมะละกา"
+    },
+    {
+      topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ",
+      question: "ข้อใดคืออิทธิพลของวัฒนธรรมอาหรับและศาสนาอิสลามที่มีต่อ 'ชุดประจำชาติ' และ 'อาหาร' ของมาเลเซีย?",
+      options: [
+        "ชุด 'บาจู มลายู' (Baju Melayu) และหลักการอาหารฮาลาล เช่น นาซิ เลอมัก และสะเต๊ะ",
+        "ชุด 'เคบาย่า' (Kebaya) และอาหารประเภทติ่มซำ",
+        "ชุดสูทสากลและวัฒนธรรมการดื่มชายามบ่าย",
+        "ชุดผ้าไหมไทยและการรับประทานข้าวเหนียวมะม่วง"
+      ],
+      answer: 0,
+      explanation: "วัฒนธรรมอาหรับ-อิสลามส่งอิทธิพลให้เกิดชุดประจำชาติ 'บาจู มลายู' (Baju Melayu) ทั้งชายและหญิง รวมถึงวัฒนธรรมอาหารฮาลาล (Halal) เช่น นาซิ เลอมัก และสะเต๊ะ"
+    },
+    {
+      topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ",
+      question: "สถาปัตยกรรมสำคัญในกรุงกัวลาลัมเปอร์ที่ได้รับอิทธิพลจากศิลปะอิสลาม-อาหรับตามอินโฟกราฟิกคือสถานที่ใด?",
+      options: [
+        "มัสยิดจาเม็ก (Masjid Jamek)",
+        "โบสถ์ไครสต์ มะละกา (Christ Church)",
+        "วัดพุทธศิลปะไทยในรัฐกลันตัน",
+        "ตึกแถวสไตล์ชิโน-โปรตุกีส"
+      ],
+      answer: 0,
+      explanation: "มัสยิดจาเม็ก (Masjid Jamek) เป็นตัวอย่างสำคัญของสถาปัตยกรรมมัสยิดในมาเลเซียที่ได้รับอิทธิพลทางศาสนาและศิลปะจากอาหรับ"
+    },
+
+    // หมวด 3: วัฒนธรรมจีน
+    {
+      topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู",
+      question: "ชาวจีนเข้ามาในคาบสมุทรมลายูใน 2 ช่วงสำคัญตามอินโฟกราฟิกคือช่วงใดบ้าง?",
+      options: [
+        "ศตวรรษที่ 15 (เจริญสัมพันธไมตรีและการค้ายุคมะละกา) และศตวรรษที่ 19-20 (แรงงานเหมืองแร่ดีบุกและเกษตรกรรม)",
+        "ศตวรรษที่ 1-5 (เผยแพร่ศาสนา) และศตวรรษที่ 16 (ยึดครองเมืองท่า)",
+        "ศตวรรษที่ 10 (สร้างอาณาจักรศรีวิชัย) และศตวรรษที่ 18 (ปฏิวัติอุตสาหกรรม)",
+        "ศตวรรษที่ 12 (สร้างนครวัด) และศตวรรษที่ 21 (ยุคดิจิทัล)"
+      ],
+      answer: 0,
+      explanation: "ชาวจีนเข้ามาครั้งแรกในศตวรรษที่ 15 เพื่อเจริญสัมพันธไมตรีและการค้าในยุคมะละกา และหลั่งไหลเข้ามาจำนวนมากในศตวรรษที่ 19-20 เพื่อเป็นแรงงานเหมืองแร่ดีบุกและเกษตรกรรม"
+    },
+    {
+      topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู",
+      question: "กลุ่มวัฒนธรรมเฉพาะตัวที่เกิดจากการผสมผสานระหว่างชาวจีนและชาวมลายูในคาบสมุทรมลายูเรียกว่าอะไร?",
+      options: [
+        "บาบ๋า-ย่าหยา (Baba-Nyonya) หรือ เปอรานากัน (Peranakan)",
+        "ชาวคริสตัง (Kristang)",
+        "ชาวสยาม (Malaysian Siamese)",
+        "ชาวมามัก (Mamak)"
+      ],
+      answer: 0,
+      explanation: "กลุ่มวัฒนธรรมเฉพาะตัวที่ผสมผสานจีนและมลายูคือ 'บาบ๋า-ย่าหยา' (Baba-Nyonya) หรือ 'เปอรานากัน' (Peranakan) ซึ่งมีเอกลักษณ์ทั้งอาหารญอนยาและการแต่งกาย"
+    },
+    {
+      topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู",
+      question: "เครื่องแต่งกายสตรีที่เป็นเอกลักษณ์ของวัฒนธรรมจีน-มลายู (เปอรานากัน) ตามอินโฟกราฟิกคือชุดใด?",
+      options: [
+        "ชุดเคบาย่า (Kebaya) และชุดบาจูปันจัง (Baju Panjang)",
+        "ชุดบาจู มลายู (Baju Melayu)",
+        "ชุดส่าหรี (Saree)",
+        "ชุดกี่เพ้า (Qipao)"
+      ],
+      answer: 0,
+      explanation: "อิทธิพลด้านเครื่องแต่งกาย (Attire) ของวัฒนธรรมจีน-มลายู คือ ชุดเคบาย่า และชุดบาจูปันจัง รวมถึงเทศกาลตรุษจีน เทศกาลไหว้พระจันทร์ และความเชื่อพุทธ-เต๋า"
+    },
+
+    // หมวด 4: มรดกทางวัฒนธรรมของโปรตุเกส ฮอลันดา และอังกฤษ
+    {
+      topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ",
+      question: "ชาติตะวันตกชาติใดเข้ายึดครองมะละกาเป็นชาติแรกในปี ค.ศ. 1511 และทำให้เกิดลูกครึ่งชาว 'คริสตัง'?",
+      options: [
+        "โปรตุเกส (เกิดภาษา 'ปาเปียคริสตัง' และเผยแพร่ศาสนาคริสต์นิกายโรมันคาทอลิก)",
+        "ฮอลันดา (สร้างโบสถ์ไครสต์ ตึกแดง)",
+        "อังกฤษ (วางรากฐานระบบกฎหมายคอมมอนลอว์)",
+        "สเปน (เผยแพร่ภาษาสเปนและระบำฟลามิงโก)"
+      ],
+      answer: 0,
+      explanation: "โปรตุเกสยึดครองมะละกาในปี ค.ศ. 1511 เกิดเป็นมรดกชาวคริสตัง (ลูกครึ่งโปรตุเกส-มลายู) ที่พูดภาษาปาเปียคริสตัง และนับถือศาสนาคริสต์นิกายโรมันคาทอลิก"
+    },
+    {
+      topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ",
+      question: "โบสถ์ไครสต์ มะละกา (ตึกแดง) ซึ่งอดีตเคยเป็นโบสถ์นิกายดัตช์ปฏิรูป เป็นมรดกทางสถาปัตยกรรมของชาติใด?",
+      options: [
+        "ฮอลันดา (ดัตช์) ซึ่งเข้ามาปกครองต่อในปี ค.ศ. 1641",
+        "โปรตุเกส ซึ่งเข้ามาปกครองในปี ค.ศ. 1511",
+        "อังกฤษ ซึ่งเข้ามาปกครองในปี ค.ศ. 1824",
+        "อาหรับ ซึ่งเข้ามาค้าขายในศตวรรษที่ 13"
+      ],
+      answer: 0,
+      explanation: "ฮอลันดา (ดัตช์) เข้ามาปกครองมะละกาต่อจากโปรตุเกสในปี ค.ศ. 1641 และทิ้งมรดกสถาปัตยกรรมสัญลักษณ์อย่าง 'โบสถ์ไครสต์ มะละกา (ตึกแดง)' ไว้"
+    },
+    {
+      topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ",
+      question: "ข้อใดคือมรดกทางวัฒนธรรมและโครงสร้างพื้นฐานที่ 'อังกฤษ' (ค.ศ. 1824) ทิ้งไว้ให้แก่มาเลเซีย?",
+      options: [
+        "ภาษาอังกฤษ ระบบกฎหมายคอมมอนลอว์ โรงเรียนสมัยใหม่ และกีฬาฟุตบอล-คริกเก็ต",
+        "ภาษาปาเปียคริสตัง และศาสนาคริสต์นิกายโรมันคาทอลิก",
+        "แนวคิดเทวราชา และคำยืมภาษาสันสกฤต",
+        "การแสดงมะโย่ง และหนังตะลุง"
+      ],
+      answer: 0,
+      explanation: "อังกฤษ (ค.ศ. 1824) วางรากฐานภาษาอังกฤษ ระบบกฎหมายคอมมอนลอว์ การศึกษาและโรงเรียนสมัยใหม่ รวมถึงกีฬาฟุตบอลและคริกเก็ต"
+    },
+
+    // หมวด 5: มรดกทางวัฒนธรรมของไทยในมาเลเซีย
+    {
+      topic: "🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย",
+      question: "มรดกทางวัฒนธรรมของไทยในมาเลเซียปรากฏอย่างเด่นชัดในรัฐทางตอนเหนือรัฐใดบ้าง?",
+      options: [
+        "กลันตัน ตรังกานู เกดะห์ และปะลิส",
+        "ยะโฮร์ มะละกา และเนกรีเซมบิลัน",
+        "ซาบาห์ และซาราวัก",
+        "สลังงอร์ และปาหัง"
+      ],
+      answer: 0,
+      explanation: "วัฒนธรรมไทยเข้ามาผ่านการติดต่อค้าขายและความสัมพันธ์ทางประวัติศาสตร์ โดยเฉพาะในรัฐทางตอนเหนือที่ติดกับชายแดนไทย ได้แก่ กลันตัน ตรังกานู เกดะห์ และปะลิส"
+    },
+    {
+      topic: "🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย",
+      question: "ศิลปะการแสดงพื้นเมืองในรัฐกลันตันของมาเลเซียที่มีความคล้ายคลึงกับศิลปะทางภาคใต้ของไทยคือการแสดงใด?",
+      options: [
+        "มะโย่ง (Mak Yong) และ หนังตะลุง (Wayang Kulit)",
+        "ระบำบราโย (Branyo)",
+        "การเชิดสิงโต",
+        "ระบำหน้าท้องอาหรับ"
+      ],
+      answer: 0,
+      explanation: "รัฐกลันตันมีศิลปะการแสดง 'มะโย่ง' (Mak Yong) และ 'หนังตะลุง' (Wayang Kulit) ที่มีความคล้ายคลึงและเชื่อมโยงกับศิลปะทางใต้ของไทย รวมถึงชุมชนชาวสยามที่ยังคงรักษาภาษาและพุทธศาสนาแบบไทย"
+    }
+  ];
+
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let playerName = "";
+
+  function startQuiz() {
+    const nameInput = document.getElementById("player-name").value.trim();
+    playerName = nameInput ? nameInput : "ผู้เล่นไม่ระบุชื่อ";
+    const count = parseInt(document.getElementById("question-count").value);
+    currentQuestions = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, count);
+    currentIndex = 0;
+    score = 0;
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const q = currentQuestions[currentIndex];
+    document.getElementById("question-counter").textContent = `ข้อที่ ${currentIndex + 1}/${currentQuestions.length}`;
+    document.getElementById("score-counter").textContent = `คะแนน: ${score}`;
+    document.getElementById("progress-fill").style.width = `${((currentIndex) / currentQuestions.length) * 100}%`;
+    document.getElementById("topic-badge").textContent = q.topic;
+    document.getElementById("question-text").textContent = q.question;
+    
+    const optionsDiv = document.getElementById("options-container");
+    optionsDiv.innerHTML = "";
+    
+    let mappedOptions = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.answer }));
+    mappedOptions.sort(() => 0.5 - Math.random());
+
+    mappedOptions.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt.text;
+      btn.onclick = () => selectAnswer(btn, opt.isCorrect, mappedOptions, q.explanation);
+      optionsDiv.appendChild(btn);
+    });
+
+    document.getElementById("explanation-box").classList.add("hidden");
+    document.getElementById("next-btn").classList.add("hidden");
+  }
+
+  function selectAnswer(selectedBtn, isCorrect, mappedOptions, explanation) {
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (mappedOptions[idx].isCorrect) {
+        btn.classList.add("correct");
+      }
+    });
+
+    if (isCorrect) {
+      score++;
+      document.getElementById("score-counter").textContent = `คะแนน: ${score}`;
+    } else {
+      selectedBtn.classList.add("wrong");
+    }
+
+    const expBox = document.getElementById("explanation-box");
+    expBox.innerHTML = `<strong>💡 คำอธิบาย:</strong> ${explanation}`;
+    expBox.classList.remove("hidden");
+
+    const nextBtn = document.getElementById("next-btn");
+    nextBtn.textContent = currentIndex + 1 < currentQuestions.length ? "ข้อถัดไป ➔" : "ดูผลคะแนน 🏆";
+    nextBtn.classList.remove("hidden");
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < currentQuestions.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    document.getElementById("result-player").textContent = `ผู้เล่น: ${playerName}`;
+    document.getElementById("final-score").textContent = `${score}/${currentQuestions.length}`;
+    
+    const percent = (score / currentQuestions.length) * 100;
+    let feedback = "";
+    if (percent >= 80) feedback = "ยอดเยี่ยมมาก! คุณเข้าใจเนื้อหาทั้ง 5 วัฒนธรรมในมาเลเซียเป็นอย่างดี 🎉";
+    else if (percent >= 50) feedback = "ทำได้ดี! มีพื้นฐานความรู้เรื่องพหุวัฒนธรรมมาเลเซียพอสมควร 👍";
+    else feedback = "ลองทบทวนคำอธิบายในแต่ละข้อ แล้วกลับมาท้าทายใหม่อีกครั้งนะ 💪";
+    document.getElementById("result-feedback").textContent = feedback;
+  }
+
+  function resetQuiz() {
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("start-screen").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
