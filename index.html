@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: อิทธิพลวัฒนธรรมต่างชาติในมาเลเซีย</title>
+    <style>
+        :root {
+            --primary: #0032A0;
+            --secondary: #CC0001;
+            --accent: #FFCC00;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --correct: #16a34a;
+            --wrong: #dc2626;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+        .container { background: var(--card); width: 100%; max-width: 650px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; border-top: 8px solid var(--primary); }
+        .header { background: linear-gradient(135deg, var(--primary), #001f66); color: white; padding: 24px 20px; text-align: center; }
+        .header h1 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent); }
+        .header p { font-size: 0.95rem; opacity: 0.9; }
+        .content { padding: 24px; }
+        .setup-group { margin-bottom: 20px; }
+        .setup-group label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 1.05rem; }
+        input[type="text"], select { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; outline: none; }
+        input[type="text"]:focus, select:focus { border-color: var(--primary); }
+        .btn { display: block; width: 100%; padding: 14px; background-color: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-align: center; }
+        .btn:hover { background-color: #002270; }
+        .quiz-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; font-weight: bold; font-size: 0.95rem; }
+        .badge { background: var(--accent); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
+        .question-text { font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; line-height: 1.5; }
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-btn { padding: 14px 16px; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 1rem; cursor: pointer; color: var(--text); }
+        .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+        .option-btn.correct { background-color: #dcfce7; border-color: var(--correct); color: #14532d; font-weight: bold; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: var(--wrong); color: #7f1d1d; }
+        .explanation-box { margin-top: 18px; padding: 14px; background-color: #f1f5f9; border-left: 5px solid var(--primary); border-radius: 6px; font-size: 0.95rem; line-height: 1.5; display: none; }
+        .next-btn { margin-top: 18px; display: none; background-color: var(--secondary); }
+        .result-box { text-align: center; }
+        .score-circle { width: 140px; height: 140px; border-radius: 50%; background: var(--primary); color: var(--accent); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 20px; border: 6px solid var(--accent); }
+        .score-circle .number { font-size: 2.2rem; font-weight: bold; }
+        .score-circle .label { font-size: 0.9rem; color: white; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🇲🇾 แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</h1>
+        <p>เรียนรู้การผสมผสานทางวัฒนธรรมจากนานาประเทศสู่ดินแดนเสือเหลือง</p>
+    </div>
+    <div id="setup-screen" class="content">
+        <div class="setup-group">
+            <label for="player-name">ชื่อผู้เล่น (สำหรับแสดงผลคะแนนให้ครูและเพื่อนดู):</label>
+            <input type="text" id="player-name" placeholder="กรอกชื่อ หรือ เลขที่..." required>
+        </div>
+        <div class="setup-group">
+            <label for="question-count">เลือกจำนวนข้อที่ต้องการเล่น:</label>
+            <select id="question-count">
+                <option value="5">5 ข้อ (ฉบับรวบรัด)</option>
+                <option value="10" selected>10 ข้อ (มาตรฐาน)</option>
+                <option value="15">15 ข้อ (ครบทุกข้อในคลัง)</option>
+            </select>
+        </div>
+        <button class="btn" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
+    </div>
+    <div id="quiz-screen" class="content hidden">
+        <div class="quiz-status">
+            <span id="progress-text">ข้อที่ 1 / 10</span>
+            <span class="badge" id="score-text">คะแนน: 0</span>
+        </div>
+        <div class="question-text" id="question-text">คำถามจะแสดงที่นี่...</div>
+        <div class="options-list" id="options-list"></div>
+        <div class="explanation-box" id="explanation-box"></div>
+        <button class="btn next-btn" id="next-btn" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+    </div>
+    <div id="result-screen" class="content hidden">
+        <div class="result-box">
+            <h2 id="result-player-name" style="margin-bottom: 16px;">สรุปผลคะแนนของ...</h2>
+            <div class="score-circle">
+                <span class="number" id="final-score">0/10</span>
+                <span class="label">คะแนนที่ได้</span>
+            </div>
+            <p id="result-feedback" style="font-size: 1.1rem; margin-bottom: 24px; font-weight: bold;"></p>
+            <button class="btn" onclick="resetQuiz()">เล่นใหม่อีกครั้ง</button>
+        </div>
+    </div>
+</div>
+<script>
+    const questionBank = [
+        { question: "วัฒนธรรม 'เปอรานากัน' (Peranakan) หรือกลุ่ม 'บ้าบ๋า-ย่าหยา' (Baba-Nyonya) ในรัฐมะละกาและปีนัง เกิดจากการผสมผสานระหว่างชาวมลายูท้องถิ่นกับชาวต่างชาติกลุ่มใด?", options: ["ชาวจีน", "ชาวโปรตุเกส", "ชาวดัตช์", "ชาวอาหรับ"], answer: 0, explanation: "ชาวเปอรานากันเกิดจากพ่อค้าชาวจีนที่อพยพมาตั้งถิ่นฐานในคาบสมุทรมลายูและแต่งงานกับหญิงชาวมลายูท้องถิ่น จนเกิดเป็นวัฒนธรรมอาหาร การแต่งกาย (ชุดเกอบาย่า) และสถาปัตยกรรมที่เป็นเอกลักษณ์" },
+        { question: "เมนู 'โรตีจาไน' (Roti Canai) และ 'ชาชัก' (Teh Tarik) ที่เป็นอาหารเช้ายอดนิยมของชาวมาเลเซีย ได้รับอิทธิพลมาจากประเทศใด?", options: ["อินโดนีเซีย", "อินเดีย", "อังกฤษ", "ตุรกี"], answer: 1, explanation: "ชาวอินเดียทมิฬมุสลิม (Mamak) ผู้อพยพเข้ามาในมาเลเซีย เป็นผู้นำวัฒนธรรมการทำแป้งโรตีและเทคนิคการชงชาชักมาเผยแพร่จนกลายเป็นอาหารประจำชาติอย่างหนึ่งของมาเลเซีย" },
+        { question: "ศาสนาอิสลามและตัวอักษร 'ยาวี' (Jawi) ที่ใช้เขียนภาษามลายูในอดีต ถูกนำเข้ามาเผยแพร่ในดินแดนมาเลเซียโดยชนชาติใดเป็นหลัก?", options: ["พ่อค้าชาวอาหรับและเปอร์เซีย", "นักเดินเรือชาวสเปน", "มิชชันนารีชาวอังกฤษ", "พ่อค้าชาวญี่ปุ่น"], answer: 0, explanation: "พ่อค้าชาวอาหรับและเปอร์เซียเดินทางเข้ามาค้าขายเครื่องเทศในช่องแคบมะละกาตั้งแต่ศตวรรษที่ 13-14 พร้อมทั้งเผยแพร่ศาสนาอิสลามและนำตัวอักษรอาหรับมาดัดแปลงเป็นอักษรยาวี" },
+        { question: "ชุมชนชาว 'คริสตัง' (Kristang) ในรัฐมะละกา ซึ่งมีภาษาพูดและระบำพื้นเมือง 'บราโย' (Branyo) เป็นเอกลักษณ์ สืบเชื้อสายและรับวัฒนธรรมมาจากชาติตะวันตกใด?", options: ["โปรตุเกส", "ฝรั่งเศส", "อังกฤษ", "เยอรมัน"], answer: 0, explanation: "โปรตุเกสเข้ายึดครองมะละกาในปี ค.ศ. 1511 และสนับสนุนให้ทหารแต่งงานกับชาวพื้นเมือง เกิดเป็นลูกผสมชาวคริสตังที่ยังคงรักษาวัฒนธรรมและภาษาโปรตุเกสโบราณไว้จนถึงปัจจุบัน" },
+        { question: "อาคารประวัติศาสตร์สีแดง 'สตัดธิวส์' (The Stadthuys) ในเมืองมะละกา เป็นมรดกทางสถาปัตยกรรมที่ถูกสร้างขึ้นโดยชาติใด?", options: ["เนเธอร์แลนด์ (ดัตช์)", "โปรตุเกส", "อังกฤษ", "จีน"], answer: 0, explanation: "ชาวดัตช์ (เนเธอร์แลนด์) สร้างอาคาร Stadthuys ขึ้นในปี ค.ศ. 1650 เพื่อใช้เป็นที่ทำการของผู้ว่าการรัฐและรองผู้ว่าการรัฐในยุคที่ดัตช์ปกครองมะละกา" },
+        { question: "เทศกาล 'ไทปูซัม' (Thaipusam) ที่จัดขึ้นอย่างยิ่งใหญ่ ณ ถ้ำบาตู (Batu Caves) ใกล้กรุงกัวลาลัมเปอร์ เป็นประเพณีทางศาสนาที่มาจากประเทศใด?", options: ["อินเดีย", "ศรีลังกา", "เนปาล", "เมียนมา"], answer: 0, explanation: "ไทปูซัมเป็นเทศกาลสำคัญของชาวฮินดูเชื้อสายทมิฬจากอินเดียตอน
+ 
