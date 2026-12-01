@@ -3,370 +3,969 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</title>
+  <title>แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย (Ultimate Edition)</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-body: #f0f4f8; --bg-card: #ffffff; --text-main: #1e293b; --text-muted: #64748b;
+      --border-color: #cbd5e1; --bg-option: #f8fafc; --bg-option-hover: #eff6ff;
+      --border-light: #e2e8f0; --bg-badge: #e0e7ff; --text-badge: #1e40af;
+      --bg-exp: #fef9c3; --text-exp: #1e293b; --bg-secondary-btn: #e2e8f0; --text-secondary-btn: #334155;
+    }
+    body.dark-mode {
+      --bg-body: #0f172a; --bg-card: #1e293b; --text-main: #f1f5f9; --text-muted: #94a3b8;
+      --border-color: #334155; --bg-option: #0f172a; --bg-option-hover: #1e3a8a;
+      --border-light: #334155; --bg-badge: #1e3a8a; --text-badge: #93c5fd;
+      --bg-exp: #422006; --text-exp: #fef08a; --bg-secondary-btn: #334155; --text-secondary-btn: #f1f5f9;
+    }
     * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
-    body { background: #f0f4f8; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #1e293b; }
-    .container { background: #ffffff; max-width: 650px; width: 100%; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; }
-    .header { background: linear-gradient(135deg, #0032a0, #012169); color: white; padding: 25px 20px; text-align: center; border-bottom: 5px solid #ffcc00; }
-    .header h1 { margin: 0 0 8px; font-size: 1.5rem; }
-    .header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
-    .content { padding: 25px; }
+    body { background: var(--bg-body); margin: 0; padding: 15px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; color: var(--text-main); transition: 0.3s; }
+    .container { background: var(--bg-card); max-width: 720px; width: 100%; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); overflow: hidden; margin: 10px 0; }
+    .header { position: relative; background: linear-gradient(135deg, #0032a0, #012169); color: white; padding: 22px 20px 18px; text-align: center; border-bottom: 5px solid #ffcc00; }
+    .header h1 { margin: 0 0 6px; font-size: 1.4rem; padding: 0 75px; }
+    .header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+    .top-controls { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+    .icon-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); color: white; border-radius: 50%; width: 34px; height: 34px; font-size: 1rem; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+    .nav-tabs { display: flex; background: #012169; border-bottom: 2px solid #ffcc00; overflow-x: auto; }
+    .nav-tab { flex: 1; background: none; border: none; color: #cbd5e1; padding: 12px 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .nav-tab.active { background: #ffcc00; color: #012169; }
+    .content { padding: 22px; }
     .hidden { display: none !important; }
-    label { display: block; font-weight: 600; margin-bottom: 8px; }
-    input[type="text"], select { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 20px; }
-    .btn { background: #0032a0; color: white; border: none; padding: 14px 20px; width: 100%; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .btn:hover { background: #002373; }
-    .progress-bar { background: #e2e8f0; height: 8px; border-radius: 4px; margin-bottom: 15px; overflow: hidden; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    input[type="text"], select, textarea { width: 100%; padding: 11px; border: 2px solid var(--border-color); background: var(--bg-option); color: var(--text-main); border-radius: 8px; font-size: 0.95rem; margin-bottom: 15px; }
+    .btn { background: #0032a0; color: white; border: none; padding: 13px 16px; width: 100%; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; margin-bottom: 8px; }
+    .btn:hover:not(:disabled) { background: #002373; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: var(--bg-secondary-btn); color: var(--text-secondary-btn); }
+    .btn-success { background: #15803d; color: white; }
+    .btn-warning { background: #b45309; color: white; }
+    .btn-danger { background: #dc2626; color: white; }
+    .btn-sm { padding: 8px 12px; font-size: 0.85rem; width: auto; margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .header h1 { font-size: 1.2rem; padding: 0 65px; } }
+
+    /* อวตาร & XP */
+    .xp-bar-box { background: var(--bg-option); border: 1px solid var(--border-color); padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
+    .avatar-picker { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .avatar-opt { font-size: 1.5rem; padding: 6px 10px; border: 2px solid var(--border-color); border-radius: 10px; cursor: pointer; background: var(--bg-option); }
+    .avatar-opt.selected { border-color: #0032a0; background: #dbeafe; transform: scale(1.08); }
+    .challenge-banner { background: #fef08a; color: #854d0e; border: 2px dashed #eab308; padding: 12px; border-radius: 10px; margin-bottom: 15px; font-weight: 600; text-align: center; }
+
+    /* หน้าเล่นเกม */
+    .progress-bar { background: var(--border-light); height: 8px; border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
     .progress-fill { background: #cc0001; height: 100%; width: 0%; transition: 0.3s; }
-    .meta { display: flex; justify-content: space-between; font-size: 0.9rem; color: #64748b; margin-bottom: 15px; font-weight: 600; }
-    .topic-badge { display: inline-block; background: #e0e7ff; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
-    .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; flex-wrap: wrap; gap: 6px; }
+    .badge { padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; }
+    .timer-badge { background: #fee2e2; color: #b91c1c; }
+    .combo-badge { background: #ffedd5; color: #c2410c; }
+    .bonus-badge { background: #fef08a; color: #854d0e; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .lifelines { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+    .lifeline-btn { flex: 1; background: var(--bg-option); border: 1.5px solid #3b82f6; color: #2563eb; padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .lifeline-btn.active-bet { background: #dc2626; color: white; border-color: #dc2626; }
+    .lifeline-btn:disabled { opacity: 0.4; cursor: not-allowed; border-color: var(--border-color); color: var(--text-muted); }
+    .question-box { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+    .question-text { font-size: 1.1rem; font-weight: 600; line-height: 1.5; margin: 0; }
     .options { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn { background: #f8fafc; border: 2px solid #cbd5e1; padding: 14px; border-radius: 10px; text-align: left; font-size: 1rem; cursor: pointer; transition: 0.2s; }
-    .option-btn:hover:not(:disabled) { border-color: #0032a0; background: #eff6ff; }
-    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
-    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-    .explanation { margin-top: 15px; padding: 15px; background: #fef9c3; border-left: 4px solid #eab308; border-radius: 6px; font-size: 0.95rem; line-height: 1.5; }
-    .score-box { text-align: center; padding: 20px 0; }
-    .score-circle { width: 120px; height: 120px; border-radius: 50%; background: #0032a0; color: #ffcc00; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 20px; font-size: 2rem; font-weight: 700; border: 4px solid #cc0001; }
+    .option-btn { background: var(--bg-option); color: var(--text-main); border: 2px solid var(--border-color); padding: 13px; border-radius: 10px; text-align: left; font-size: 0.98rem; cursor: pointer; transition: 0.2s; }
+    .option-btn:hover:not(:disabled) { border-color: #0032a0; background: var(--bg-option-hover); }
+    .option-btn.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 600; }
+    .option-btn.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+    .explanation { margin-top: 14px; padding: 14px; background: var(--bg-exp); color: var(--text-exp); border-left: 4px solid #eab308; border-radius: 6px; font-size: 0.92rem; line-height: 1.5; }
+
+    /* สรุปผล & กราฟ & เหรียญตรา */
+    .score-circle { width: 110px; height: 110px; border-radius: 50%; background: #0032a0; color: #ffcc00; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 10px auto; font-size: 1.8rem; font-weight: 700; border: 4px solid #cc0001; }
+    .cat-bar-row { margin-bottom: 10px; font-size: 0.88rem; }
+    .cat-bar-bg { background: var(--border-light); height: 10px; border-radius: 5px; overflow: hidden; margin-top: 4px; }
+    .cat-bar-fill { background: #16a34a; height: 100%; transition: 0.5s; }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+    .ach-card { border: 1.5px solid var(--border-color); border-radius: 8px; padding: 8px; text-align: center; font-size: 0.8rem; background: var(--bg-option); opacity: 0.45; }
+    .ach-card.unlocked { opacity: 1; border-color: #eab308; background: var(--bg-exp); font-weight: 600; }
+
+    /* คลังความรู้ & มินิเกม */
+    .flashcard { background: linear-gradient(135deg, #1e3a8a, #0032a0); color: white; padding: 30px 20px; border-radius: 14px; text-align: center; min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.15); margin-bottom: 12px; }
+    .map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .map-pin { background: var(--bg-option); border: 2px solid #0032a0; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .map-pin:hover, .map-pin.active { background: #0032a0; color: white; }
+    .timeline-item { background: var(--bg-option); border: 1.5px solid var(--border-color); padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-btn { padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-option); color: var(--text-main); cursor: pointer; font-weight: 600; }
+    .match-btn.selected { border-color: #eab308; background: #fef08a; color: #854d0e; }
+    .match-btn.matched { border-color: #16a34a; background: #dcfce7; color: #14532d; opacity: 0.6; pointer-events: none; }
+
+    /* ตาราง & พิมพ์ */
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border-light); text-align: left; }
+    tr.highlight-row { background: var(--bg-exp); font-weight: 600; }
+    #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+    @media print {
+      .nav-tabs, .top-controls, .btn, .btn-sm, .lifelines { display: none !important; }
+      body { background: white; color: black; }
+      .container { box-shadow: none; max-width: 100%; }
+    }
   </style>
 </head>
 <body>
+<canvas id="confetti-canvas"></canvas>
+
 <div class="container">
   <div class="header">
-    <h1>🇲🇾 แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</h1>
-    <p>เรียนรู้การผสมผสานทางวัฒนธรรมจากนานาประเทศสู่ดินแดนเสือเหลือง</p>
+    <div class="top-controls">
+      <button class="icon-btn" id="sound-toggle" onclick="toggleSound()" title="เปิด/ปิดเสียง">🔊</button>
+      <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="สลับโหมดมืด/สว่าง">🌙</button>
+    </div>
+    <h1>🇲🇾 วัฒนธรรมต่างชาติในมาเลเซีย</h1>
+    <p>แพลตฟอร์มการเรียนรู้และแบบทดสอบพหุวัฒนธรรมฉบับสมบูรณ์</p>
   </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('play')">🎮 เล่นแบบทดสอบ</button>
+    <button class="nav-tab" onclick="switchTab('study')">📚 คลังความรู้ & มินิเกม</button>
+    <button class="nav-tab" onclick="switchTab('board')">🏆 อันดับ & เหรียญตรา</button>
+    <button class="nav-tab" onclick="switchTab('tools')">🛠️ แชร์ & เพิ่มข้อสอบ</button>
+  </div>
+
   <div class="content">
-    <div id="start-screen">
-      <label for="player-name">ชื่อผู้เล่น (สำหรับแสดงผลคะแนนให้ครูและเพื่อนดู):</label>
-      <input type="text" id="player-name" placeholder="กรอกชื่อ-นามสกุล หรือชื่อเล่น...">
-      <label for="question-count">เลือกจำนวนข้อที่ต้องการเล่น:</label>
-      <select id="question-count">
-        <option value="5">5 ข้อ (แบบสั้น)</option>
-        <option value="10" selected>10 ข้อ (มาตรฐาน)</option>
-        <option value="15">15 ข้อ (ครบทุกหัวข้อ)</option>
-      </select>
-      <button class="btn" id="start-btn" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
-    </div>
+    <!-- ==================== แท็บ 1: เล่นแบบทดสอบ ==================== -->
+    <div id="tab-play">
+      <div id="start-screen">
+        <div id="challenge-banner" class="challenge-banner hidden"></div>
 
-    <div id="quiz-screen" class="hidden">
-      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-      <div class="meta">
-        <span id="question-counter">ข้อที่ 1/10</span>
-        <span id="score-counter">คะแนน: 0</span>
-      </div>
-      <div><span class="topic-badge" id="topic-badge">หมวดหมู่</span></div>
-      <div class="question-text" id="question-text"></div>
-      <div class="options" id="options-container"></div>
-      <div class="explanation hidden" id="explanation-box"></div>
-      <button class="btn hidden" id="next-btn" style="margin-top: 20px;" onclick="nextQuestion()">ข้อถัดไป ➔</button>
-    </div>
-
-    <div id="result-screen" class="hidden">
-      <div class="score-box">
-        <h2 id="result-title">สรุปผลคะแนน</h2>
-        <p id="result-player" style="font-size: 1.1rem; font-weight: 600;"></p>
-        <div class="score-circle">
-          <span id="final-score">0/10</span>
+        <div class="xp-bar-box">
+          <span>🎖️ <strong id="user-level-title">Lv.1 ผู้เริ่มต้น</strong></span>
+          <span>⭐ <strong id="user-xp">0</strong> XP</span>
         </div>
-        <p id="result-feedback" style="margin-bottom: 25px; color: #475569;"></p>
-        <button class="btn" onclick="resetQuiz()">เล่นใหม่อีกครั้ง</button>
+
+        <label>เลือกอวตารประจำตัว:</label>
+        <div class="avatar-picker" id="avatar-picker">
+          <span class="avatar-opt selected" onclick="selectAvatar(this, '🐯')">🐯</span>
+          <span class="avatar-opt" onclick="selectAvatar(this, '🌺')">🌺</span>
+          <span class="avatar-opt" onclick="selectAvatar(this, '🕌')">🕌</span>
+          <span class="avatar-opt" onclick="selectAvatar(this, '🏮')">🏮</span>
+          <span class="avatar-opt" onclick="selectAvatar(this, '⛵')">⛵</span>
+          <span class="avatar-opt" onclick="selectAvatar(this, '🐘')">🐘</span>
+        </div>
+
+        <label for="player-name">ชื่อผู้เล่น (หรือชื่อทีมสำหรับโหมด 1v1):</label>
+        <input type="text" id="player-name" placeholder="กรอกชื่อ-นามสกุล หรือชื่อเล่น...">
+
+        <div class="grid-2">
+          <div>
+            <label for="game-mode">เลือกรูปแบบการเล่น:</label>
+            <select id="game-mode" onchange="toggleCategorySelect()">
+              <option value="standard">🎯 โหมดมาตรฐาน (จับเวลา)</option>
+              <option value="category">📂 เลือกเฉพาะหมวดวัฒนธรรม</option>
+              <option value="speed">⚡ Speed Run (ข้อละ 15 วิ)</option>
+              <option value="survival">❤️ เอาชีวิตรอด (หัวใจ 3 ดวง)</option>
+              <option value="pvp">👥 ดวล 2 คนผลัดกันตอบ (1v1)</option>
+            </select>
+          </div>
+          <div id="count-box">
+            <label for="question-count">จำนวนข้อ:</label>
+            <select id="question-count">
+              <option value="5">5 ข้อ</option>
+              <option value="10" selected>10 ข้อ</option>
+              <option value="15">15 ข้อ (ทั้งหมด)</option>
+            </select>
+          </div>
+          <div id="category-box" class="hidden">
+            <label for="category-select">เลือกหมวดหมู่:</label>
+            <select id="category-select">
+              <option value="อินเดีย">🇮🇳 วัฒนธรรมอินเดีย</option>
+              <option value="อาหรับ">🕌 วัฒนธรรมอาหรับ</option>
+              <option value="จีน">🏮 วัฒนธรรมจีน</option>
+              <option value="ยุโรป">⛵ โปรตุเกส ฮอลันดา อังกฤษ</option>
+              <option value="ไทย">🇹🇭 มรดกวัฒนธรรมไทย</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn" onclick="startQuiz()">🚀 เริ่มทำแบบทดสอบ</button>
       </div>
+
+      <!-- หน้าจอขณะทำแบบทดสอบ -->
+      <div id="quiz-screen" class="hidden">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="meta">
+          <span id="question-counter">ข้อ 1/10</span>
+          <span id="hearts-display" class="hidden">❤️❤️❤️</span>
+          <span id="pvp-turn-badge" class="badge bonus-badge hidden">ตาของ: ผู้เล่น 1</span>
+          <span class="badge timer-badge">⏱️ <span id="timer-display">00:00</span></span>
+          <span id="combo-badge" class="badge combo-badge hidden">🔥 0x</span>
+          <span id="score-counter">คะแนน: 0</span>
+        </div>
+
+        <!-- ตัวช่วยและปุ่มเดิมพัน -->
+        <div class="lifelines">
+          <button class="lifeline-btn" id="ll-5050" onclick="use5050()">✂️ 50:50</button>
+          <button class="lifeline-btn" id="ll-freeze" onclick="useFreeze()">❄️ หยุดเวลา 10วิ</button>
+          <button class="lifeline-btn" id="ll-hint" onclick="useHint()">💡 คำใบ้</button>
+          <button class="lifeline-btn" id="ll-bet" onclick="toggleBet()">🎲 เดิมพัน x2</button>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <span class="badge" style="background: var(--bg-badge); color: var(--text-badge);" id="topic-badge">หมวดหมู่</span>
+          <span class="badge bonus-badge hidden" id="mystery-badge">🌟 ข้อโบนัสลับ x3 คะแนน!</span>
+        </div>
+
+        <div class="question-box">
+          <p class="question-text" id="question-text"></p>
+          <button class="btn btn-secondary btn-sm" onclick="speakCurrentQuestion()" title="อ่านออกเสียงโจทย์">🔊 อ่าน</button>
+        </div>
+
+        <div id="hint-box" class="explanation hidden" style="margin-bottom: 12px; border-color: #3b82f6;"></div>
+        <div class="options" id="options-container"></div>
+        <div class="explanation hidden" id="explanation-box"></div>
+        <button class="btn hidden" id="next-btn" style="margin-top: 16px;" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+      </div>
+
+      <!-- หน้าสรุปผลคะแนน -->
+      <div id="result-screen" class="hidden">
+        <div style="text-align: center;">
+          <h2 id="result-title" style="margin: 0 0 6px;">สรุปผลการทดสอบ</h2>
+          <p id="result-player" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 6px;"></p>
+          <div id="pvp-winner-box" class="challenge-banner hidden"></div>
+          <div class="score-circle"><span id="final-score">0</span></div>
+          <p id="final-stats" style="font-weight: 600; color: var(--text-muted); margin-bottom: 14px;"></p>
+        </div>
+
+        <!-- กราฟวิเคราะห์จุดแข็ง-จุดอ่อนรายหมวด -->
+        <div style="background: var(--bg-option); padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 15px;">
+          <h4 style="margin: 0 0 10px; color: #0032a0;">📊 วิเคราะห์ความแม่นยำรายวัฒนธรรม</h4>
+          <div id="category-breakdown"></div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 10px;">
+          <button class="btn btn-success btn-sm" id="copy-result-btn" onclick="copyResultText()">📋 คัดลอกส่งครู</button>
+          <button class="btn btn-warning btn-sm" onclick="downloadScoreCard()">🖼️ โหลดการ์ดรูป</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ พิมพ์ใบงาน</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <button class="btn btn-secondary btn-sm" onclick="copyChallengeLink()">⚔️ คัดลอกลิงก์ท้าดวลเพื่อน</button>
+          <button class="btn btn-danger btn-sm hidden" id="toggle-review-btn" onclick="document.getElementById('review-section').classList.toggle('hidden')">
+            🔍 ทบทวนข้อที่ผิด (<span id="wrong-count">0</span>)
+          </button>
+        </div>
+
+        <div id="review-section" class="hidden" style="margin-bottom: 15px;">
+          <h4 style="color: #dc2626; margin: 8px 0;">📝 เฉลยข้อที่ตอบพลาด</h4>
+          <div id="review-list"></div>
+        </div>
+
+        <button class="btn" onclick="resetQuiz()">🔄 เล่นใหม่อีกครั้ง</button>
+      </div>
+    </div>
+
+    <!-- ==================== แท็บ 2: คลังความรู้ & มินิเกม ==================== -->
+    <div id="tab-study" class="hidden">
+      <div class="grid-2" style="margin-bottom: 16px;">
+        <button class="btn btn-sm" onclick="showStudyTool('flashcard')">🗂️ แฟลชการ์ดทบทวน</button>
+        <button class="btn btn-sm" onclick="showStudyTool('map')">🗺️ แผนที่ประวัติศาสตร์</button>
+        <button class="btn btn-sm" onclick="showStudyTool('timeline')">⏳ เกมเรียงไทม์ไลน์</button>
+        <button class="btn btn-sm" onclick="showStudyTool('matching')">🧩 เกมจับคู่คำศัพท์</button>
+        <button class="btn btn-sm" style="grid-column: span 2;" onclick="showStudyTool('glossary')">📖 พจนานุกรมคำยืมภาษามลายู (กดฟังเสียงได้)</button>
+      </div>
+
+      <!-- 1. แฟลชการ์ด -->
+      <div id="tool-flashcard" class="study-panel">
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">แตะที่การ์ดเพื่อพลิกดูคำอธิบาย</p>
+        <div class="flashcard" onclick="flipFlashcard()">
+          <div id="fc-side" style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 8px;">ด้านหน้า (หัวข้อ)</div>
+          <div id="fc-content" style="font-size: 1.2rem; font-weight: 700;"></div>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-secondary btn-sm" onclick="prevFlashcard()">⬅️ ก่อนหน้า</button>
+          <button class="btn btn-sm" onclick="nextFlashcard()">ถัดไป ➡️</button>
+        </div>
+      </div>
+
+      <!-- 2. แผนที่ประวัติศาสตร์ -->
+      <div id="tool-map" class="study-panel hidden">
+        <h4>🗺️ แตะเลือกพื้นที่ในมาเลเซียเพื่อดูอิทธิพลวัฒนธรรม</h4>
+        <div class="map-grid">
+          <div class="map-pin active" onclick="selectMapPin(this, 'kedah')">📍 รัฐเกดะห์ (หุบเขาบูจัง)</div>
+          <div class="map-pin" onclick="selectMapPin(this, 'kelantan')">📍 รัฐกลันตัน & ปะลิส</div>
+          <div class="map-pin" onclick="selectMapPin(this, 'penang')">📍 รัฐปีนัง</div>
+          <div class="map-pin" onclick="selectMapPin(this, 'malacca')">📍 รัฐมะละกา</div>
+          <div class="map-pin" onclick="selectMapPin(this, 'kl')">📍 กรุงกัวลาลัมเปอร์</div>
+        </div>
+        <div id="map-info" class="explanation" style="margin-top: 0;"></div>
+      </div>
+
+      <!-- 3. เกมเรียงลำดับไทม์ไลน์ -->
+      <div id="tool-timeline" class="study-panel hidden">
+        <h4>⏳ เรียงลำดับการเข้ามาของวัฒนธรรม (จากอดีต ➔ ปัจจุบัน)</h4>
+        <div id="timeline-list"></div>
+        <button class="btn btn-success btn-sm" onclick="checkTimeline()">✅ ตรวจคำตอบไทม์ไลน์</button>
+        <p id="timeline-result" style="font-weight: 600; margin-top: 10px;"></p>
+      </div>
+
+      <!-- 4. เกมจับคู่คำศัพท์ -->
+      <div id="tool-matching" class="study-panel hidden">
+        <h4>🧩 จับคู่คำสำคัญกับชาติเจ้าของวัฒนธรรม</h4>
+        <div class="match-grid">
+          <div id="match-left" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div id="match-right" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+        <p id="match-status" style="font-weight: 600; margin-top: 10px; color: #16a34a;"></p>
+        <button class="btn btn-secondary btn-sm" onclick="initMatchingGame()">🔄 สุ่มชุดจับคู่ใหม่</button>
+      </div>
+
+      <!-- 5. พจนานุกรมคำยืม -->
+      <div id="tool-glossary" class="study-panel hidden">
+        <h4>📖 พจนานุกรมคำยืมในภาษามลายู</h4>
+        <table>
+          <thead><tr><th>คำภาษามลายู</th><th>ความหมาย</th><th>รากภาษา</th><th>ฟังเสียง</th></tr></thead>
+          <tbody id="glossary-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== แท็บ 3: อันดับ & เหรียญตรา ==================== -->
+    <div id="tab-board" class="hidden">
+      <h3 style="margin-top: 0; color: #0032a0;">🏅 เหรียญตราความสำเร็จ (Achievements)</h3>
+      <div class="badge-grid" id="achievements-grid" style="margin-bottom: 20px;"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="margin: 0; color: #0032a0;">🏆 ตารางอันดับ Top 10</h3>
+        <button class="btn btn-danger btn-sm" onclick="clearLeaderboard()">ล้างสถิติ</button>
+      </div>
+      <table>
+        <thead><tr><th>อันดับ</th><th>ผู้เล่น</th><th>คะแนน</th><th>เวลา</th><th>โหมด</th></tr></thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </div>
+
+    <!-- ==================== แท็บ 4: แชร์ QR & เพิ่มข้อสอบ ==================== -->
+    <div id="tab-tools" class="hidden">
+      <div style="text-align: center; background: var(--bg-option); padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+        <h3 style="margin-top: 0;">📱 QR Code สำหรับสแกนเข้าเล่นในห้องเรียน</h3>
+        <img id="qr-img" alt="QR Code" style="width: 180px; height: 180px; border: 4px solid white; border-radius: 8px; margin-bottom: 8px;">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">ให้เพื่อนสแกนเพื่อเปิดหน้าเว็บนี้พร้อมกันทันที</p>
+      </div>
+
+      <h3 style="margin-top: 0;">✍️ แต่งคำถามเพิ่มเข้าคลังข้อสอบ</h3>
+      <label>หมวดหมู่วัฒนธรรม:</label>
+      <select id="new-q-topic">
+        <option value="🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย">🇮🇳 วัฒนธรรมอินเดีย</option>
+        <option value="🕌 การเผยแพร่วัฒนธรรมอาหรับ">🕌 วัฒนธรรมอาหรับ</option>
+        <option value="🏮 วัฒนธรรมจีนในคาบสมุทรมลายู">🏮 วัฒนธรรมจีน</option>
+        <option value="⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ">⛵ โปรตุเกส ฮอลันดา อังกฤษ</option>
+        <option value="🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย">🇹🇭 มรดกวัฒนธรรมไทย</option>
+      </select>
+      <label>โจทย์คำถาม:</label>
+      <input type="text" id="new-q-text" placeholder="พิมพ์คำถามที่ต้องการสร้าง...">
+      <div class="grid-2">
+        <input type="text" id="new-q-opt0" placeholder="ตัวเลือกที่ 1 (คำตอบที่ถูกต้อง ✅)">
+        <input type="text" id="new-q-opt1" placeholder="ตัวเลือกที่ 2 (ตัวลวง)">
+        <input type="text" id="new-q-opt2" placeholder="ตัวเลือกที่ 3 (ตัวลวง)">
+        <input type="text" id="new-q-opt3" placeholder="ตัวเลือกที่ 4 (ตัวลวง)">
+      </div>
+      <label>คำอธิบายเฉลย:</label>
+      <input type="text" id="new-q-exp" placeholder="คำอธิบายสั้นๆ เมื่อตอบเสร็จ...">
+      <button class="btn btn-success" onclick="addCustomQuestion()">➕ บันทึกคำถามเข้าสู่เกม</button>
     </div>
   </div>
 </div>
 
+<canvas id="score-canvas" width="800" height="450" class="hidden"></canvas>
+
 <script>
-  const allQuestions = [
-    // หมวด 1: วัฒนธรรมอินเดีย
-    {
-      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
-      question: "วัฒนธรรมอินเดีย (ศาสนาพราหมณ์-ฮินดู และพุทธ) เริ่มเข้ามาในคาบสมุทรมลายูในยุคใดและผ่านบุคคลกลุ่มใด?",
-      options: [
-        "คริสต์ศตวรรษที่ 1-5 ผ่านพ่อค้าและพราหมณ์ชาวอินเดีย",
-        "คริสต์ศตวรรษที่ 13-14 ผ่านนักรบมองโกล",
-        "คริสต์ศตวรรษที่ 16 ผ่านนักเดินเรือชาวยุโรป",
-        "คริสต์ศตวรรษที่ 19 ผ่านแรงงานเหมืองแร่"
-      ],
-      answer: 0,
-      explanation: "วัฒนธรรมอินเดียเข้ามาในยุคแรกเริ่มช่วงคริสต์ศตวรรษที่ 1-5 (พ.ศ. 543-1043) ผ่านพ่อค้าและพราหมณ์ชาวอินเดียที่เดินทางมาค้าขาย"
-    },
-    {
-      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
-      question: "ข้อใดคืออิทธิพลของอินเดียด้าน 'ระบบการปกครองและพิธีกรรมในราชสำนัก' ของมาเลเซีย?",
-      options: [
-        "แนวคิดเทวราชา (Divine Kingship) การใช้คำนำหน้า 'Raja' และพิธีบรมราชาภิเษก",
-        "การปกครองระบอบสาธารณรัฐและระบบกฎหมายคอมมอนลอว์",
-        "การจัดตั้งสภาขุนนางแบบตะวันตกและการเลือกตั้งผู้ว่าการรัฐ",
-        "ระบบกงสีและการปกครองโดยสุลต่านแบบอาหรับ"
-      ],
-      answer: 0,
-      explanation: "อินเดียส่งอิทธิพลด้านแนวคิดเทวราชา การใช้คำนำหน้า 'Raja' รวมถึงพิธีบรมราชาภิเษก (Coronation) การใช้น้ำมนต์และเครื่องประกอบพิธี"
-    },
-    {
-      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
-      question: "คำยืมภาษาบาลี-สันสกฤตในภาษามลายูข้อใดมีความหมายตรงกับภาษาไทยว่า 'เวลา' และ 'พิธี'?",
-      options: [
-        "Waktu และ Upacara",
-        "Raja และ Duta",
-        "Negeri และ Raja",
-        "Duta และ Waktu"
-      ],
-      answer: 0,
-      explanation: "ภาษามลายูรับคำยืมจากบาลี-สันสกฤตจำนวนมาก เช่น Raja (ราชา), Duta (ทูต), Waktu (เวลา), Negeri (เมือง), และ Upacara (พิธี)"
-    },
-    {
-      topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย",
-      question: "โบราณสถานแห่งใดในรัฐเกดะห์ (Kedah) ที่สะท้อนถึงอิทธิพลสถาปัตยกรรมแบบฮินดูและพุทธสถานโบราณของอินเดีย?",
-      options: [
-        "โบราณสถานในหุบเขาบูจัง (Bujang Valley Archaeological Site)",
-        "ป้อมปราการอา ฟาโมซา (A Famosa)",
-        "อาคารสตัดธิวส์ (The Stadthuys)",
-        "มัสยิดจาเม็ก (Masjid Jamek)"
-      ],
-      answer: 0,
-      explanation: "โบราณสถานในหุบเขาบูจัง (Bujang Valley) รัฐเกดะห์ เป็นหลักฐานสำคัญของสถาปัตยกรรมแบบฮินดูและพุทธสถานในมาเลเซีย"
-    },
-
-    // หมวด 2: วัฒนธรรมอาหรับ
-    {
-      topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ",
-      question: "ศาสนาอิสลามและวัฒนธรรมอาหรับเข้ามาเจริญรุ่งเรืองถึงขีดสุดในยุคใด และมีเมืองใดเป็นศูนย์กลาง?",
-      options: [
-        "ศตวรรษที่ 13-14 รุ่งเรืองถึงขีดสุดในยุคอาณาจักรสุลต่านแห่งมะละกา",
-        "ศตวรรษที่ 1-5 รุ่งเรืองในยุคอาณาจักรลังกาสุกะ",
-        "ศตวรรษที่ 19 รุ่งเรืองในยุครัฐมลายูภายใต้การปกครองของอังกฤษ",
-        "ศตวรรษที่ 17 รุ่งเรืองในยุคอาณานิคมฮอลันดา"
-      ],
-      answer: 0,
-      explanation: "ศาสนาอิสลามเข้ามาในศตวรรษที่ 13-14 ผ่านการค้าของชาวอาหรับและอินเดียมุสลิม และเจริญรุ่งเรืองถึงขีดสุดในยุคอาณาจักรสุลต่านแห่งมะละกา"
-    },
-    {
-      topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ",
-      question: "ข้อใดคืออิทธิพลของวัฒนธรรมอาหรับและศาสนาอิสลามที่มีต่อ 'ชุดประจำชาติ' และ 'อาหาร' ของมาเลเซีย?",
-      options: [
-        "ชุด 'บาจู มลายู' (Baju Melayu) และหลักการอาหารฮาลาล เช่น นาซิ เลอมัก และสะเต๊ะ",
-        "ชุด 'เคบาย่า' (Kebaya) และอาหารประเภทติ่มซำ",
-        "ชุดสูทสากลและวัฒนธรรมการดื่มชายามบ่าย",
-        "ชุดผ้าไหมไทยและการรับประทานข้าวเหนียวมะม่วง"
-      ],
-      answer: 0,
-      explanation: "วัฒนธรรมอาหรับ-อิสลามส่งอิทธิพลให้เกิดชุดประจำชาติ 'บาจู มลายู' (Baju Melayu) ทั้งชายและหญิง รวมถึงวัฒนธรรมอาหารฮาลาล (Halal) เช่น นาซิ เลอมัก และสะเต๊ะ"
-    },
-    {
-      topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ",
-      question: "สถาปัตยกรรมสำคัญในกรุงกัวลาลัมเปอร์ที่ได้รับอิทธิพลจากศิลปะอิสลาม-อาหรับตามอินโฟกราฟิกคือสถานที่ใด?",
-      options: [
-        "มัสยิดจาเม็ก (Masjid Jamek)",
-        "โบสถ์ไครสต์ มะละกา (Christ Church)",
-        "วัดพุทธศิลปะไทยในรัฐกลันตัน",
-        "ตึกแถวสไตล์ชิโน-โปรตุกีส"
-      ],
-      answer: 0,
-      explanation: "มัสยิดจาเม็ก (Masjid Jamek) เป็นตัวอย่างสำคัญของสถาปัตยกรรมมัสยิดในมาเลเซียที่ได้รับอิทธิพลทางศาสนาและศิลปะจากอาหรับ"
-    },
-
-    // หมวด 3: วัฒนธรรมจีน
-    {
-      topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู",
-      question: "ชาวจีนเข้ามาในคาบสมุทรมลายูใน 2 ช่วงสำคัญตามอินโฟกราฟิกคือช่วงใดบ้าง?",
-      options: [
-        "ศตวรรษที่ 15 (เจริญสัมพันธไมตรีและการค้ายุคมะละกา) และศตวรรษที่ 19-20 (แรงงานเหมืองแร่ดีบุกและเกษตรกรรม)",
-        "ศตวรรษที่ 1-5 (เผยแพร่ศาสนา) และศตวรรษที่ 16 (ยึดครองเมืองท่า)",
-        "ศตวรรษที่ 10 (สร้างอาณาจักรศรีวิชัย) และศตวรรษที่ 18 (ปฏิวัติอุตสาหกรรม)",
-        "ศตวรรษที่ 12 (สร้างนครวัด) และศตวรรษที่ 21 (ยุคดิจิทัล)"
-      ],
-      answer: 0,
-      explanation: "ชาวจีนเข้ามาครั้งแรกในศตวรรษที่ 15 เพื่อเจริญสัมพันธไมตรีและการค้าในยุคมะละกา และหลั่งไหลเข้ามาจำนวนมากในศตวรรษที่ 19-20 เพื่อเป็นแรงงานเหมืองแร่ดีบุกและเกษตรกรรม"
-    },
-    {
-      topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู",
-      question: "กลุ่มวัฒนธรรมเฉพาะตัวที่เกิดจากการผสมผสานระหว่างชาวจีนและชาวมลายูในคาบสมุทรมลายูเรียกว่าอะไร?",
-      options: [
-        "บาบ๋า-ย่าหยา (Baba-Nyonya) หรือ เปอรานากัน (Peranakan)",
-        "ชาวคริสตัง (Kristang)",
-        "ชาวสยาม (Malaysian Siamese)",
-        "ชาวมามัก (Mamak)"
-      ],
-      answer: 0,
-      explanation: "กลุ่มวัฒนธรรมเฉพาะตัวที่ผสมผสานจีนและมลายูคือ 'บาบ๋า-ย่าหยา' (Baba-Nyonya) หรือ 'เปอรานากัน' (Peranakan) ซึ่งมีเอกลักษณ์ทั้งอาหารญอนยาและการแต่งกาย"
-    },
-    {
-      topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู",
-      question: "เครื่องแต่งกายสตรีที่เป็นเอกลักษณ์ของวัฒนธรรมจีน-มลายู (เปอรานากัน) ตามอินโฟกราฟิกคือชุดใด?",
-      options: [
-        "ชุดเคบาย่า (Kebaya) และชุดบาจูปันจัง (Baju Panjang)",
-        "ชุดบาจู มลายู (Baju Melayu)",
-        "ชุดส่าหรี (Saree)",
-        "ชุดกี่เพ้า (Qipao)"
-      ],
-      answer: 0,
-      explanation: "อิทธิพลด้านเครื่องแต่งกาย (Attire) ของวัฒนธรรมจีน-มลายู คือ ชุดเคบาย่า และชุดบาจูปันจัง รวมถึงเทศกาลตรุษจีน เทศกาลไหว้พระจันทร์ และความเชื่อพุทธ-เต๋า"
-    },
-
-    // หมวด 4: มรดกทางวัฒนธรรมของโปรตุเกส ฮอลันดา และอังกฤษ
-    {
-      topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ",
-      question: "ชาติตะวันตกชาติใดเข้ายึดครองมะละกาเป็นชาติแรกในปี ค.ศ. 1511 และทำให้เกิดลูกครึ่งชาว 'คริสตัง'?",
-      options: [
-        "โปรตุเกส (เกิดภาษา 'ปาเปียคริสตัง' และเผยแพร่ศาสนาคริสต์นิกายโรมันคาทอลิก)",
-        "ฮอลันดา (สร้างโบสถ์ไครสต์ ตึกแดง)",
-        "อังกฤษ (วางรากฐานระบบกฎหมายคอมมอนลอว์)",
-        "สเปน (เผยแพร่ภาษาสเปนและระบำฟลามิงโก)"
-      ],
-      answer: 0,
-      explanation: "โปรตุเกสยึดครองมะละกาในปี ค.ศ. 1511 เกิดเป็นมรดกชาวคริสตัง (ลูกครึ่งโปรตุเกส-มลายู) ที่พูดภาษาปาเปียคริสตัง และนับถือศาสนาคริสต์นิกายโรมันคาทอลิก"
-    },
-    {
-      topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ",
-      question: "โบสถ์ไครสต์ มะละกา (ตึกแดง) ซึ่งอดีตเคยเป็นโบสถ์นิกายดัตช์ปฏิรูป เป็นมรดกทางสถาปัตยกรรมของชาติใด?",
-      options: [
-        "ฮอลันดา (ดัตช์) ซึ่งเข้ามาปกครองต่อในปี ค.ศ. 1641",
-        "โปรตุเกส ซึ่งเข้ามาปกครองในปี ค.ศ. 1511",
-        "อังกฤษ ซึ่งเข้ามาปกครองในปี ค.ศ. 1824",
-        "อาหรับ ซึ่งเข้ามาค้าขายในศตวรรษที่ 13"
-      ],
-      answer: 0,
-      explanation: "ฮอลันดา (ดัตช์) เข้ามาปกครองมะละกาต่อจากโปรตุเกสในปี ค.ศ. 1641 และทิ้งมรดกสถาปัตยกรรมสัญลักษณ์อย่าง 'โบสถ์ไครสต์ มะละกา (ตึกแดง)' ไว้"
-    },
-    {
-      topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ",
-      question: "ข้อใดคือมรดกทางวัฒนธรรมและโครงสร้างพื้นฐานที่ 'อังกฤษ' (ค.ศ. 1824) ทิ้งไว้ให้แก่มาเลเซีย?",
-      options: [
-        "ภาษาอังกฤษ ระบบกฎหมายคอมมอนลอว์ โรงเรียนสมัยใหม่ และกีฬาฟุตบอล-คริกเก็ต",
-        "ภาษาปาเปียคริสตัง และศาสนาคริสต์นิกายโรมันคาทอลิก",
-        "แนวคิดเทวราชา และคำยืมภาษาสันสกฤต",
-        "การแสดงมะโย่ง และหนังตะลุง"
-      ],
-      answer: 0,
-      explanation: "อังกฤษ (ค.ศ. 1824) วางรากฐานภาษาอังกฤษ ระบบกฎหมายคอมมอนลอว์ การศึกษาและโรงเรียนสมัยใหม่ รวมถึงกีฬาฟุตบอลและคริกเก็ต"
-    },
-
-    // หมวด 5: มรดกทางวัฒนธรรมของไทยในมาเลเซีย
-    {
-      topic: "🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย",
-      question: "มรดกทางวัฒนธรรมของไทยในมาเลเซียปรากฏอย่างเด่นชัดในรัฐทางตอนเหนือรัฐใดบ้าง?",
-      options: [
-        "กลันตัน ตรังกานู เกดะห์ และปะลิส",
-        "ยะโฮร์ มะละกา และเนกรีเซมบิลัน",
-        "ซาบาห์ และซาราวัก",
-        "สลังงอร์ และปาหัง"
-      ],
-      answer: 0,
-      explanation: "วัฒนธรรมไทยเข้ามาผ่านการติดต่อค้าขายและความสัมพันธ์ทางประวัติศาสตร์ โดยเฉพาะในรัฐทางตอนเหนือที่ติดกับชายแดนไทย ได้แก่ กลันตัน ตรังกานู เกดะห์ และปะลิส"
-    },
-    {
-      topic: "🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย",
-      question: "ศิลปะการแสดงพื้นเมืองในรัฐกลันตันของมาเลเซียที่มีความคล้ายคลึงกับศิลปะทางภาคใต้ของไทยคือการแสดงใด?",
-      options: [
-        "มะโย่ง (Mak Yong) และ หนังตะลุง (Wayang Kulit)",
-        "ระบำบราโย (Branyo)",
-        "การเชิดสิงโต",
-        "ระบำหน้าท้องอาหรับ"
-      ],
-      answer: 0,
-      explanation: "รัฐกลันตันมีศิลปะการแสดง 'มะโย่ง' (Mak Yong) และ 'หนังตะลุง' (Wayang Kulit) ที่มีความคล้ายคลึงและเชื่อมโยงกับศิลปะทางใต้ของไทย รวมถึงชุมชนชาวสยามที่ยังคงรักษาภาษาและพุทธศาสนาแบบไทย"
-    }
+  // ==================== ฐานข้อมูลคำถาม 15 ข้อหลัก ====================
+  const baseQuestions = [
+    { cat: "อินเดีย", topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย", question: "วัฒนธรรมอินเดีย (พราหมณ์-ฮินดู และพุทธ) เริ่มเข้ามาในคาบสมุทรมลายูในยุคใดและผ่านบุคคลกลุ่มใด?", options: ["คริสต์ศตวรรษที่ 1-5 ผ่านพ่อค้าและพราหมณ์ชาวอินเดีย", "คริสต์ศตวรรษที่ 13-14 ผ่านนักรบมองโกล", "คริสต์ศตวรรษที่ 16 ผ่านนักเดินเรือชาวยุโรป", "คริสต์ศตวรรษที่ 19 ผ่านแรงงานเหมืองแร่"], answer: 0, hint: "อยู่ในช่วง พ.ศ. 543-1043 ผ่านการเดินเรือค้าขาย", explanation: "วัฒนธรรมอินเดียเข้ามาในยุคแรกเริ่มช่วงคริสต์ศตวรรษที่ 1-5 ผ่านพ่อค้าและพราหมณ์ชาวอินเดียที่เดินทางมาค้าขาย" },
+    { cat: "อินเดีย", topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย", question: "ข้อใดคืออิทธิพลของอินเดียด้าน 'ระบบการปกครองและพิธีกรรมในราชสำนัก' ของมาเลเซีย?", options: ["แนวคิดเทวราชา (Divine Kingship) การใช้คำนำหน้า 'Raja' และพิธีบรมราชาภิเษก", "การปกครองระบอบสาธารณรัฐและระบบกฎหมายคอมมอนลอว์", "การจัดตั้งสภาขุนนางแบบตะวันตกและการเลือกตั้งผู้ว่าการรัฐ", "ระบบกงสีและการปกครองโดยสุลต่านแบบอาหรับ"], answer: 0, hint: "เกี่ยวข้องกับกษัตริย์และคำว่า Raja", explanation: "อินเดียส่งอิทธิพลด้านแนวคิดเทวราชา การใช้คำนำหน้า 'Raja' รวมถึงพิธีบรมราชาภิเษก (Coronation) การใช้น้ำมนต์และเครื่องประกอบพิธี" },
+    { cat: "อินเดีย", topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย", question: "คำยืมภาษาบาลี-สันสกฤตในภาษามลายูข้อใดมีความหมายตรงกับภาษาไทยว่า 'เวลา' และ 'พิธี'?", options: ["Waktu และ Upacara", "Raja และ Duta", "Negeri และ Raja", "Duta และ Waktu"], answer: 0, hint: "คำขึ้นต้นด้วย W และ U", explanation: "ภาษามลายูรับคำยืมจากบาลี-สันสกฤตจำนวนมาก เช่น Raja (ราชา), Duta (ทูต), Waktu (เวลา), Negeri (เมือง), และ Upacara (พิธี)" },
+    { cat: "อินเดีย", topic: "🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย", question: "โบราณสถานแห่งใดในรัฐเกดะห์ (Kedah) ที่สะท้อนถึงอิทธิพลสถาปัตยกรรมแบบฮินดูและพุทธสถานโบราณของอินเดีย?", options: ["โบราณสถานในหุบเขาบูจัง (Bujang Valley Archaeological Site)", "ป้อมปราการอา ฟาโมซา (A Famosa)", "อาคารสตัดธิวส์ (The Stadthuys)", "มัสยิดจาเม็ก (Masjid Jamek)"], answer: 0, hint: "ชื่อหุบเขาในรัฐเกดะห์ (Bujang...)", explanation: "โบราณสถานในหุบเขาบูจัง (Bujang Valley) รัฐเกดะห์ เป็นหลักฐานสำคัญของสถาปัตยกรรมแบบฮินดูและพุทธสถานในมาเลเซีย" },
+    { cat: "อาหรับ", topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ", question: "ศาสนาอิสลามและวัฒนธรรมอาหรับเข้ามาเจริญรุ่งเรืองถึงขีดสุดในยุคใด และมีเมืองใดเป็นศูนย์กลาง?", options: ["ศตวรรษที่ 13-14 รุ่งเรืองถึงขีดสุดในยุคอาณาจักรสุลต่านแห่งมะละกา", "ศตวรรษที่ 1-5 รุ่งเรืองในยุคอาณาจักรลังกาสุกะ", "ศตวรรษที่ 19 รุ่งเรืองในยุครัฐมลายูภายใต้การปกครองของอังกฤษ", "ศตวรรษที่ 17 รุ่งเรืองในยุคอาณานิคมฮอลันดา"], answer: 0, hint: "เมืองท่าสำคัญในช่องแคบมะละกาช่วงศตวรรษที่ 13-14", explanation: "ศาสนาอิสลามเข้ามาในศตวรรษที่ 13-14 ผ่านการค้าของชาวอาหรับและอินเดียมุสลิม และเจริญรุ่งเรืองถึงขีดสุดในยุคอาณาจักรสุลต่านแห่งมะละกา" },
+    { cat: "อาหรับ", topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ", question: "ข้อใดคืออิทธิพลของวัฒนธรรมอาหรับและศาสนาอิสลามที่มีต่อ 'ชุดประจำชาติ' และ 'อาหาร' ของมาเลเซีย?", options: ["ชุด 'บาจู มลายู' (Baju Melayu) และหลักการอาหารฮาลาล เช่น นาซิ เลอมัก และสะเต๊ะ", "ชุด 'เคบาย่า' (Kebaya) และอาหารประเภทติ่มซำ", "ชุดสูทสากลและวัฒนธรรมการดื่มชายามบ่าย", "ชุดผ้าไหมไทยและการรับประทานข้าวเหนียวมะม่วง"], answer: 0, hint: "ชุดประจำชาติชื่อ Baju Melayu", explanation: "วัฒนธรรมอาหรับ-อิสลามส่งอิทธิพลให้เกิดชุดประจำชาติ 'บาจู มลายู' (Baju Melayu) รวมถึงวัฒนธรรมอาหารฮาลาล เช่น นาซิ เลอมัก และสะเต๊ะ" },
+    { cat: "อาหรับ", topic: "🕌 การเผยแพร่วัฒนธรรมอาหรับ", question: "สถาปัตยกรรมสำคัญในกรุงกัวลาลัมเปอร์ที่ได้รับอิทธิพลจากศิลปะอิสลาม-อาหรับตามอินโฟกราฟิกคือสถานที่ใด?", options: ["มัสยิดจาเม็ก (Masjid Jamek)", "โบสถ์ไครสต์ มะละกา (Christ Church)", "วัดพุทธศิลปะไทยในรัฐกลันตัน", "ตึกแถวสไตล์ชิโน-โปรตุกีส"], answer: 0, hint: "มัสยิดเก่าแก่ใจกลางกัวลาลัมเปอร์", explanation: "มัสยิดจาเม็ก (Masjid Jamek) เป็นตัวอย่างสำคัญของสถาปัตยกรรมมัสยิดในมาเลเซียที่ได้รับอิทธิพลทางศาสนาและศิลปะจากอาหรับ" },
+    { cat: "จีน", topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู", question: "ชาวจีนเข้ามาในคาบสมุทรมลายูใน 2 ช่วงสำคัญตามอินโฟกราฟิกคือช่วงใดบ้าง?", options: ["ศตวรรษที่ 15 (เจริญสัมพันธไมตรีและการค้ายุคมะละกา) และศตวรรษที่ 19-20 (แรงงานเหมืองแร่ดีบุกและเกษตรกรรม)", "ศตวรรษที่ 1-5 (เผยแพร่ศาสนา) และศตวรรษที่ 16 (ยึดครองเมืองท่า)", "ศตวรรษที่ 10 (สร้างอาณาจักรศรีวิชัย) และศตวรรษที่ 18 (ปฏิวัติอุตสาหกรรม)", "ศตวรรษที่ 12 (สร้างนครวัด) และศตวรรษที่ 21 (ยุคดิจิทัล)"], answer: 0, hint: "ยุคแรกคือยุคมะละกา ยุคสองคือยุคเหมืองดีบุก", explanation: "ชาวจีนเข้ามาครั้งแรกในศตวรรษที่ 15 เพื่อเจริญสัมพันธไมตรีและการค้าในยุคมะละกา และหลั่งไหลเข้ามาจำนวนมากในศตวรรษที่ 19-20 เพื่อเป็นแรงงานเหมืองแร่ดีบุก" },
+    { cat: "จีน", topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู", question: "กลุ่มวัฒนธรรมเฉพาะตัวที่เกิดจากการผสมผสานระหว่างชาวจีนและชาวมลายูในคาบสมุทรมลายูเรียกว่าอะไร?", options: ["บาบ๋า-ย่าหยา (Baba-Nyonya) หรือ เปอรานากัน (Peranakan)", "ชาวคริสตัง (Kristang)", "ชาวสยาม (Malaysian Siamese)", "ชาวมามัก (Mamak)"], answer: 0, hint: "ขึ้นต้นด้วยคำว่า บาบ๋า...", explanation: "กลุ่มวัฒนธรรมเฉพาะตัวที่ผสมผสานจีนและมลายูคือ 'บาบ๋า-ย่าหยา' (Baba-Nyonya) หรือ 'เปอรานากัน' (Peranakan)" },
+    { cat: "จีน", topic: "🏮 วัฒนธรรมจีนในคาบสมุทรมลายู", question: "เครื่องแต่งกายสตรีที่เป็นเอกลักษณ์ของวัฒนธรรมจีน-มลายู (เปอรานากัน) ตามอินโฟกราฟิกคือชุดใด?", options: ["ชุดเคบาย่า (Kebaya) และชุดบาจูปันจัง (Baju Panjang)", "ชุดบาจู มลายู (Baju Melayu)", "ชุดส่าหรี (Saree)", "ชุดกี่เพ้า (Qipao)"], answer: 0, hint: "เสื้อลูกไม้เข้ารูปคู่กับผ้าถุงปาเต๊ะ", explanation: "อิทธิพลด้านเครื่องแต่งกาย (Attire) ของวัฒนธรรมจีน-มลายู คือ ชุดเคบาย่า และชุดบาจูปันจัง" },
+    { cat: "ยุโรป", topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ", question: "ชาติตะวันตกชาติใดเข้ายึดครองมะละกาเป็นชาติแรกในปี ค.ศ. 1511 และทำให้เกิดลูกครึ่งชาว 'คริสตัง'?", options: ["โปรตุเกส (เกิดภาษา 'ปาเปียคริสตัง' และเผยแพร่ศาสนาคริสต์นิกายโรมันคาทอลิก)", "ฮอลันดา (สร้างโบสถ์ไครสต์ ตึกแดง)", "อังกฤษ (วางรากฐานระบบกฎหมายคอมมอนลอว์)", "สเปน (เผยแพร่ภาษาสเปนและระบำฟลามิงโก)"], answer: 0, hint: "ชาติเดียวกับที่สร้างป้อม A Famosa", explanation: "โปรตุเกสยึดครองมะละกาในปี ค.ศ. 1511 เกิดเป็นมรดกชาวคริสตัง (ลูกครึ่งโปรตุเกส-มลายู) ที่พูดภาษาปาเปียคริสตัง" },
+    { cat: "ยุโรป", topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ", question: "โบสถ์ไครสต์ มะละกา (ตึกแดง) ซึ่งอดีตเคยเป็นโบสถ์นิกายดัตช์ปฏิรูป เป็นมรดกทางสถาปัตยกรรมของชาติใด?", options: ["ฮอลันดา (ดัตช์) ซึ่งเข้ามาปกครองต่อในปี ค.ศ. 1641", "โปรตุเกส ซึ่งเข้ามาปกครองในปี ค.ศ. 1511", "อังกฤษ ซึ่งเข้ามาปกครองในปี ค.ศ. 1824", "อาหรับ ซึ่งเข้ามาค้าขายในศตวรรษที่ 13"], answer: 0, hint: "เข้ามาปกครองมะละกาต่อจากโปรตุเกสในปี ค.ศ. 1641", explanation: "ฮอลันดา (ดัตช์) เข้ามาปกครองมะละกาต่อจากโปรตุเกสในปี ค.ศ. 1641 และสร้าง 'โบสถ์ไครสต์ มะละกา (ตึกแดง)' ไว้" },
+    { cat: "ยุโรป", topic: "⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ", question: "ข้อใดคือมรดกทางวัฒนธรรมและโครงสร้างพื้นฐานที่ 'อังกฤษ' (ค.ศ. 1824) ทิ้งไว้ให้แก่มาเลเซีย?", options: ["ภาษาอังกฤษ ระบบกฎหมายคอมมอนลอว์ โรงเรียนสมัยใหม่ และกีฬาฟุตบอล-คริกเก็ต", "ภาษาปาเปียคริสตัง และศาสนาคริสต์นิกายโรมันคาทอลิก", "แนวคิดเทวราชา และคำยืมภาษาสันสกฤต", "การแสดงมะโย่ง และหนังตะลุง"], answer: 0, hint: "ระบบกฎหมายคอมมอนลอว์และกีฬาคริกเก็ต", explanation: "อังกฤษ (ค.ศ. 1824) วางรากฐานภาษาอังกฤษ ระบบกฎหมายคอมมอนลอว์ โรงเรียนสมัยใหม่ รวมถึงกีฬาฟุตบอลและคริกเก็ต" },
+    { cat: "ไทย", topic: "🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย", question: "มรดกทางวัฒนธรรมของไทยในมาเลเซียปรากฏอย่างเด่นชัดในรัฐทางตอนเหนือรัฐใดบ้าง?", options: ["กลันตัน ตรังกานู เกดะห์ และปะลิส", "ยะโฮร์ มะละกา และเนกรีเซมบิลัน", "ซาบาห์ และซาราวัก", "สลังงอร์ และปาหัง"], answer: 0, hint: "4 รัฐที่ติดกับชายแดนภาคใต้ของไทย", explanation: "วัฒนธรรมไทยเข้ามาผ่านการติดต่อค้าขายและความสัมพันธ์ทางประวัติศาสตร์ โดยเฉพาะในรัฐทางตอนเหนือ ได้แก่ กลันตัน ตรังกานู เกดะห์ และปะลิส" },
+    { cat: "ไทย", topic: "🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย", question: "ศิลปะการแสดงพื้นเมืองในรัฐกลันตันของมาเลเซียที่มีความคล้ายคลึงกับศิลปะทางภาคใต้ของไทยคือการแสดงใด?", options: ["มะโย่ง (Mak Yong) และ หนังตะลุง (Wayang Kulit)", "ระบำบราโย (Branyo)", "การเชิดสิงโต", "ระบำหน้าท้องอาหรับ"], answer: 0, hint: "ขึ้นต้นด้วย มะโย่ง และ หนัง...", explanation: "รัฐกลันตันมีศิลปะการแสดง 'มะโย่ง' (Mak Yong) และ 'หนังตะลุง' (Wayang Kulit) ที่มีความคล้ายคลึงกับศิลปะทางใต้ของไทย" }
   ];
 
-  let currentQuestions = [];
-  let currentIndex = 0;
-  let score = 0;
-  let playerName = "";
+  // ==================== ตัวแปรสถานะเกม ====================
+  let allQuestions = [...baseQuestions, ...JSON.parse(localStorage.getItem("malaysia_custom_q") || "[]")];
+  let currentQuestions = [], currentIndex = 0, score = 0, playerName = "", selectedAvatar = "🐯";
+  let gameMode = "standard", timerInterval = null, timeVal = 0, isFrozen = false;
+  let hearts = 3, combo = 0, isBetActive = false, pvpScores = [0, 0], wrongAnswers = [], catStats = {};
+  let soundEnabled = true, tabSwitches = 0;
 
+  // ==================== ระบบเสียงสังเคราะห์ (Web Audio API) ====================
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, type, duration) {
+    if (!soundEnabled) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
+  }
+  function sfxCorrect() { playTone(523.25, 'sine', 0.15); setTimeout(() => playTone(659.25, 'sine', 0.25), 100); }
+  function sfxWrong() { playTone(220, 'sawtooth', 0.3); }
+  function sfxWin() { [523, 659, 783, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.25), i * 120)); }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById("sound-toggle").textContent = soundEnabled ? "🔊" : "🔇";
+  }
+
+  // ==================== ธีมมืด / สว่าง & ตรวจจับสลับหน้าจอ ====================
+  function toggleTheme() {
+    const isDark = document.body.classList.toggle("dark-mode");
+    document.getElementById("theme-toggle").textContent = isDark ? "☀️" : "🌙";
+    localStorage.setItem("malaysia_quiz_theme", isDark ? "dark" : "light");
+  }
+  if (localStorage.getItem("malaysia_quiz_theme") === "dark") toggleTheme();
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !document.getElementById("quiz-screen").classList.contains("hidden")) {
+      tabSwitches++;
+    }
+  });
+
+  // ==================== XP, เลเวล, อวตาร และลิงก์ท้าดวล ====================
+  function updateXPDisplay() {
+    const xp = parseInt(localStorage.getItem("malaysia_user_xp") || "0");
+    const lv = Math.floor(xp / 100) + 1;
+    const titles = ["ผู้เริ่มต้น", "นักสำรวจ", "ผู้รอบรู้", "นักประวัติศาสตร์", "ศาสตราจารย์พหุวัฒนธรรม"];
+    const title = titles[Math.min(lv - 1, titles.length - 1)];
+    document.getElementById("user-xp").textContent = xp;
+    document.getElementById("user-level-title").textContent = `Lv.${lv} ${title}`;
+  }
+  updateXPDisplay();
+
+  function selectAvatar(el, emoji) {
+    document.querySelectorAll(".avatar-opt").forEach(e => e.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedAvatar = emoji;
+  }
+
+  // ตรวจสอบลิงก์ท้าดวลจาก URL
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has("challenger")) {
+    const banner = document.getElementById("challenge-banner");
+    banner.textContent = `⚔️ คำท้าดวลจาก "${urlParams.get("challenger")}" ทำไว้ ${urlParams.get("cscore")} คะแนน! คุณจะทำลายสถิติได้หรือไม่?`;
+    banner.classList.remove("hidden");
+  }
+
+  // ==================== ระบบสลับแท็บ ====================
+  function switchTab(tabName) {
+    document.querySelectorAll(".nav-tab").forEach((t, i) => {
+      t.classList.toggle("active", ['play', 'study', 'board', 'tools'][i] === tabName);
+    });
+    ['play', 'study', 'board', 'tools'].forEach(id => {
+      document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
+    });
+    if (tabName === 'board') renderBoardAndAchievements();
+    if (tabName === 'tools') {
+      document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(window.location.href.split('?')[0])}`;
+    }
+  }
+
+  function toggleCategorySelect() {
+    const mode = document.getElementById("game-mode").value;
+    document.getElementById("category-box").classList.toggle("hidden", mode !== "category");
+    document.getElementById("count-box").classList.toggle("hidden", mode === "category" || mode === "survival");
+  }
+
+  // ==================== เริ่มเกม & ระบบควบคุมการเล่น ====================
   function startQuiz() {
     const nameInput = document.getElementById("player-name").value.trim();
-    playerName = nameInput ? nameInput : "ผู้เล่นไม่ระบุชื่อ";
-    const count = parseInt(document.getElementById("question-count").value);
-    currentQuestions = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, count);
-    currentIndex = 0;
-    score = 0;
+    playerName = nameInput || "ผู้เล่นไม่ระบุชื่อ";
+    gameMode = document.getElementById("game-mode").value;
+    
+    let pool = [...allQuestions];
+    if (gameMode === "category") {
+      const cat = document.getElementById("category-select").value;
+      pool = pool.filter(q => q.cat === cat);
+    } else {
+      const count = gameMode === "survival" ? pool.length : parseInt(document.getElementById("question-count").value);
+      pool = pool.sort(() => 0.5 - Math.random()).slice(0, count);
+    }
+
+    currentQuestions = pool;
+    currentIndex = 0; score = 0; hearts = 3; combo = 0; pvpScores = [0, 0];
+    wrongAnswers = []; catStats = {}; tabSwitches = 0;
+
+    // รีเซ็ตตัวช่วย
+    ["ll-5050", "ll-freeze", "ll-hint"].forEach(id => document.getElementById(id).disabled = false);
+    document.getElementById("hearts-display").classList.toggle("hidden", gameMode !== "survival");
+    document.getElementById("pvp-turn-badge").classList.toggle("hidden", gameMode !== "pvp");
+
     document.getElementById("start-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
+
+    if (gameMode !== "speed") {
+      timeVal = 0;
+      startGlobalTimer();
+    }
     showQuestion();
   }
 
+  function formatTime(sec) {
+    return `${Math.floor(sec / 60).toString().padStart(2, '0')}:${(sec % 60).toString().padStart(2, '0')}`;
+  }
+
+  function startGlobalTimer() {
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      if (!isFrozen) {
+        timeVal++;
+        document.getElementById("timer-display").textContent = formatTime(timeVal);
+      }
+    }, 1000);
+  }
+
+  function startSpeedTimer() {
+    clearInterval(timerInterval);
+    timeVal = 15;
+    document.getElementById("timer-display").textContent = `00:${timeVal}`;
+    timerInterval = setInterval(() => {
+      if (!isFrozen) {
+        timeVal--;
+        document.getElementById("timer-display").textContent = `00:${timeVal.toString().padStart(2, '0')}`;
+        if (timeVal <= 0) {
+          clearInterval(timerInterval);
+          handleAnswer(null, { isCorrect: false, text: "หมดเวลา!" }, [], currentQuestions[currentIndex]);
+        }
+      }
+    }, 1000);
+  }
+
   function showQuestion() {
+    isBetActive = false;
+    document.getElementById("ll-bet").classList.remove("active-bet");
+    document.getElementById("hint-box").classList.add("hidden");
+    document.getElementById("explanation-box").classList.add("hidden");
+    document.getElementById("next-btn").classList.add("hidden");
+
     const q = currentQuestions[currentIndex];
-    document.getElementById("question-counter").textContent = `ข้อที่ ${currentIndex + 1}/${currentQuestions.length}`;
+    q.isMystery = (currentIndex > 1 && Math.random() < 0.2); // สุ่มข้อโบนัสลับ x3 20%
+    document.getElementById("mystery-badge").classList.toggle("hidden", !q.isMystery);
+
+    document.getElementById("question-counter").textContent = `ข้อ ${currentIndex + 1}/${currentQuestions.length}`;
     document.getElementById("score-counter").textContent = `คะแนน: ${score}`;
-    document.getElementById("progress-fill").style.width = `${((currentIndex) / currentQuestions.length) * 100}%`;
+    document.getElementById("hearts-display").textContent = "❤️".repeat(hearts);
+    document.getElementById("progress-fill").style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
     document.getElementById("topic-badge").textContent = q.topic;
     document.getElementById("question-text").textContent = q.question;
-    
+
+    if (gameMode === "pvp") {
+      const turn = currentIndex % 2 === 0 ? "ผู้เล่น 1 (A)" : "ผู้เล่น 2 (B)";
+      document.getElementById("pvp-turn-badge").textContent = `ตาของ: ${turn}`;
+    }
+
     const optionsDiv = document.getElementById("options-container");
     optionsDiv.innerHTML = "";
-    
-    let mappedOptions = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.answer }));
-    mappedOptions.sort(() => 0.5 - Math.random());
+    let mapped = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.answer })).sort(() => 0.5 - Math.random());
 
-    mappedOptions.forEach(opt => {
+    mapped.forEach(opt => {
       const btn = document.createElement("button");
       btn.className = "option-btn";
       btn.textContent = opt.text;
-      btn.onclick = () => selectAnswer(btn, opt.isCorrect, mappedOptions, q.explanation);
+      btn.onclick = () => handleAnswer(btn, opt, mapped, q);
       optionsDiv.appendChild(btn);
     });
 
-    document.getElementById("explanation-box").classList.add("hidden");
-    document.getElementById("next-btn").classList.add("hidden");
+    if (gameMode === "speed") startSpeedTimer();
   }
 
-  function selectAnswer(selectedBtn, isCorrect, mappedOptions, explanation) {
+  // ==================== ตัวช่วย 50:50, หยุดเวลา, คำใบ้, เดิมพัน ====================
+  function use5050() {
+    document.getElementById("ll-5050").disabled = true;
+    const buttons = Array.from(document.querySelectorAll(".option-btn"));
+    const q = currentQuestions[currentIndex];
+    const correctText = q.options[q.answer];
+    const wrongBtns = buttons.filter(b => b.textContent !== correctText).sort(() => 0.5 - Math.random()).slice(0, 2);
+    wrongBtns.forEach(b => { b.disabled = true; b.style.opacity = "0.25"; });
+  }
+
+  function useFreeze() {
+    document.getElementById("ll-freeze").disabled = true;
+    isFrozen = true;
+    document.getElementById("timer-display").style.color = "#0284c7";
+    setTimeout(() => { isFrozen = false; document.getElementById("timer-display").style.color = ""; }, 10000);
+  }
+
+  function useHint() {
+    document.getElementById("ll-hint").disabled = true;
+    const hintBox = document.getElementById("hint-box");
+    hintBox.innerHTML = `<strong>💡 คำใบ้:</strong> ${currentQuestions[currentIndex].hint || "วิเคราะห์จากช่วงเวลาและสถานที่ในโจทย์"}`;
+    hintBox.classList.remove("hidden");
+  }
+
+  function toggleBet() {
+    isBetActive = !isBetActive;
+    document.getElementById("ll-bet").classList.toggle("active-bet", isBetActive);
+  }
+
+  function speakCurrentQuestion() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(currentQuestions[currentIndex].question);
+      u.lang = 'th-TH';
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  // ==================== ตรวจคำตอบ ====================
+  function handleAnswer(selectedBtn, selectedOpt, mappedOptions, q) {
+    if (gameMode === "speed") clearInterval(timerInterval);
     const buttons = document.querySelectorAll(".option-btn");
-    buttons.forEach((btn, idx) => {
+    let correctText = q.options[q.answer];
+    buttons.forEach(btn => {
       btn.disabled = true;
-      if (mappedOptions[idx].isCorrect) {
-        btn.classList.add("correct");
-      }
+      if (btn.textContent === correctText) btn.classList.add("correct");
     });
 
-    if (isCorrect) {
-      score++;
-      document.getElementById("score-counter").textContent = `คะแนน: ${score}`;
+    if (!catStats[q.cat]) catStats[q.cat] = { correct: 0, total: 0 };
+    catStats[q.cat].total++;
+
+    let multiplier = (q.isMystery ? 3 : 1) * (isBetActive ? 2 : 1);
+
+    if (selectedOpt.isCorrect) {
+      sfxCorrect();
+      combo++;
+      catStats[q.cat].correct++;
+      let gained = 1 * multiplier + (gameMode === "speed" ? Math.ceil(timeVal / 5) : 0);
+      score += gained;
+      if (gameMode === "pvp") pvpScores[currentIndex % 2] += gained;
     } else {
-      selectedBtn.classList.add("wrong");
+      sfxWrong();
+      combo = 0;
+      if (selectedBtn) selectedBtn.classList.add("wrong");
+      if (isBetActive) score = Math.max(0, score - 1);
+      if (gameMode === "survival") {
+        hearts--;
+        document.getElementById("hearts-display").textContent = "❤️".repeat(Math.max(0, hearts));
+      }
+      wrongAnswers.push({ question: q.question, chosen: selectedOpt.text, correct: correctText, explanation: q.explanation });
     }
 
+    document.getElementById("score-counter").textContent = `คะแนน: ${score}`;
+    const comboEl = document.getElementById("combo-badge");
+    comboEl.textContent = `🔥 ${combo}x Combo`;
+    comboEl.classList.toggle("hidden", combo < 2);
+
     const expBox = document.getElementById("explanation-box");
-    expBox.innerHTML = `<strong>💡 คำอธิบาย:</strong> ${explanation}`;
+    expBox.innerHTML = `<strong>📖 เฉลย:</strong> ${q.explanation}`;
     expBox.classList.remove("hidden");
 
     const nextBtn = document.getElementById("next-btn");
-    nextBtn.textContent = currentIndex + 1 < currentQuestions.length ? "ข้อถัดไป ➔" : "ดูผลคะแนน 🏆";
+    const isGameOver = (gameMode === "survival" && hearts <= 0) || (currentIndex + 1 >= currentQuestions.length);
+    nextBtn.textContent = isGameOver ? "ดูผลคะแนน 🏆" : "ข้อถัดไป ➔";
     nextBtn.classList.remove("hidden");
   }
 
   function nextQuestion() {
-    currentIndex++;
-    if (currentIndex < currentQuestions.length) {
-      showQuestion();
-    } else {
+    if ((gameMode === "survival" && hearts <= 0) || (currentIndex + 1 >= currentQuestions.length)) {
       showResult();
+    } else {
+      currentIndex++;
+      showQuestion();
     }
   }
 
+  // ==================== สรุปผล กราฟ เหรียญตรา & พลุ ====================
   function showResult() {
+    clearInterval(timerInterval);
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
-    document.getElementById("result-player").textContent = `ผู้เล่น: ${playerName}`;
-    document.getElementById("final-score").textContent = `${score}/${currentQuestions.length}`;
-    
-    const percent = (score / currentQuestions.length) * 100;
-    let feedback = "";
-    if (percent >= 80) feedback = "ยอดเยี่ยมมาก! คุณเข้าใจเนื้อหาทั้ง 5 วัฒนธรรมในมาเลเซียเป็นอย่างดี 🎉";
-    else if (percent >= 50) feedback = "ทำได้ดี! มีพื้นฐานความรู้เรื่องพหุวัฒนธรรมมาเลเซียพอสมควร 👍";
-    else feedback = "ลองทบทวนคำอธิบายในแต่ละข้อ แล้วกลับมาท้าทายใหม่อีกครั้งนะ 💪";
-    document.getElementById("result-feedback").textContent = feedback;
+
+    const total = currentIndex + 1;
+    const cheatTag = tabSwitches > 0 ? ` ⚠️ (สลับหน้าจอ ${tabSwitches} ครั้ง)` : "";
+    document.getElementById("result-player").textContent = `${selectedAvatar} ${playerName}${cheatTag}`;
+    document.getElementById("final-score").textContent = `${score}`;
+    document.getElementById("final-stats").textContent = `ตอบถูก ${total - wrongAnswers.length}/${total} ข้อ | เวลา: ${gameMode === 'speed' ? 'Speed Mode' : formatTime(timeVal)}`;
+
+    // โหมด 1v1
+    const pvpBox = document.getElementById("pvp-winner-box");
+    if (gameMode === "pvp") {
+      const winText = pvpScores[0] > pvpScores[1] ? "🏆 ผู้เล่น A ชนะ!" : pvpScores[1] > pvpScores[0] ? "🏆 ผู้เล่น B ชนะ!" : "🤝 เสมอกัน!";
+      pvpBox.textContent = `${winText} (A ได้ ${pvpScores[0]} คะแนน vs B ได้ ${pvpScores[1]} คะแนน)`;
+      pvpBox.classList.remove("hidden");
+    } else {
+      pvpBox.classList.add("hidden");
+    }
+
+    // กราฟวิเคราะห์รายหมวด
+    const bdDiv = document.getElementById("category-breakdown");
+    bdDiv.innerHTML = "";
+    Object.keys(catStats).forEach(cat => {
+      const pct = Math.round((catStats[cat].correct / catStats[cat].total) * 100);
+      bdDiv.innerHTML += `
+        <div class="cat-bar-row">
+          <div style="display:flex; justify-content:space-between;"><span>วัฒนธรรม${cat}</span><span>${catStats[cat].correct}/${catStats[cat].total} (${pct}%)</span></div>
+          <div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+    });
+
+    // ทบทวนข้อผิด
+    const revBtn = document.getElementById("toggle-review-btn");
+    const revList = document.getElementById("review-list");
+    revList.innerHTML = "";
+    if (wrongAnswers.length > 0) {
+      revBtn.classList.remove("hidden");
+      document.getElementById("wrong-count").textContent = wrongAnswers.length;
+      wrongAnswers.forEach((w, i) => {
+        revList.innerHTML += `<div style="background:var(--bg-option); padding:10px; border-left:4px solid #dc2626; margin-bottom:8px; border-radius:6px; font-size:0.88rem;">
+          <strong>${i+1}. ${w.question}</strong><br><span style="color:#dc2626">❌ ตอบ: ${w.chosen}</span> | <span style="color:#16a34a">✅ เฉลย: ${w.correct}</span><br><small>${w.explanation}</small></div>`;
+      });
+    } else {
+      revBtn.classList.add("hidden");
+    }
+
+    // บันทึก XP, อันดับ และปลดล็อกเหรียญตรา
+    const earnedXP = score * 15;
+    localStorage.setItem("malaysia_user_xp", parseInt(localStorage.getItem("malaysia_user_xp") || "0") + earnedXP);
+    updateXPDisplay();
+
+    const records = JSON.parse(localStorage.getItem("malaysia_quiz_leaderboard") || "[]");
+    records.push({ name: `${selectedAvatar} ${playerName}`, score: score, total: total, time: gameMode === 'speed' ? 0 : timeVal, mode: gameMode });
+    records.sort((a, b) => b.score - a.score || a.time - b.time);
+    localStorage.setItem("malaysia_quiz_leaderboard", JSON.stringify(records.slice(0, 10)));
+
+    checkAchievements(total - wrongAnswers.length, total);
+    if ((total - wrongAnswers.length) / total >= 0.8) { sfxWin(); launchConfetti(); }
+  }
+
+  function checkAchievements(correctCount, total) {
+    const unlocked = JSON.parse(localStorage.getItem("malaysia_achievements") || "[]");
+    const unlock = (id) => { if (!unlocked.includes(id)) unlocked.push(id); };
+    unlock("first_play");
+    if (correctCount === total && total >= 5) unlock("perfect_score");
+    if (gameMode !== "speed" && timeVal <= 35 && total >= 5) unlock("speed_demon");
+    if (combo >= 5) unlock("combo_master");
+    if (gameMode === "survival" && hearts === 3 && total >= 5) unlock("survivor");
+    localStorage.setItem("malaysia_achievements", JSON.stringify(unlocked));
+  }
+
+  function renderBoardAndAchievements() {
+    const allAch = [
+      { id: "first_play", icon: "🎮", title: "ก้าวแรกสู่มลายู" },
+      { id: "perfect_score", icon: "👑", title: "คะแนนเต็ม 100%" },
+      { id: "speed_demon", icon: "⚡", title: "ความเร็วแสง (<35วิ)" },
+      { id: "combo_master", icon: "🔥", title: "คอมโบ 5 ข้อรวด" },
+      { id: "survivor", icon: "❤️", title: "ไร้รอยขีดข่วน" }
+    ];
+    const unlocked = JSON.parse(localStorage.getItem("malaysia_achievements") || "[]");
+    document.getElementById("achievements-grid").innerHTML = allAch.map(a =>
+      `<div class="ach-card ${unlocked.includes(a.id) ? 'unlocked' : ''}"><div style="font-size:1.5rem">${a.icon}</div><div>${a.title}</div></div>`
+    ).join("");
+
+    const records = JSON.parse(localStorage.getItem("malaysia_quiz_leaderboard") || "[]");
+    const tbody = document.getElementById("leaderboard-body");
+    tbody.innerHTML = records.length ? records.map((r, i) =>
+      `<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${r.name}</td><td><strong>${r.score}</strong></td><td>${r.mode==='speed'?'Speed':formatTime(r.time)}</td><td>${r.mode}</td></tr>`
+    ).join("") : `<tr><td colspan="5" style="text-align:center">ยังไม่มีสถิติ</td></tr>`;
+  }
+
+  function clearLeaderboard() {
+    if (confirm("ล้างสถิติทั้งหมด?")) { localStorage.removeItem("malaysia_quiz_leaderboard"); renderBoardAndAchievements(); }
+  }
+
+  // ==================== แชร์ การ์ดภาพ และลิงก์ท้าดวล ====================
+  function copyResultText() {
+    const txt = `🇲🇾 ผลทดสอบวัฒนธรรมต่างชาติในมาเลเซีย\n👤 ${selectedAvatar} ${playerName}\n🏆 คะแนนรวม: ${score} คะแนน\n⏱️ เวลา: ${formatTime(timeVal)}\n🔗 เล่นได้ที่: ${window.location.href.split('?')[0]}`;
+    navigator.clipboard.writeText(txt).then(() => {
+      document.getElementById("copy-result-btn").textContent = "✅ คัดลอกแล้ว!";
+      setTimeout(() => document.getElementById("copy-result-btn").textContent = "📋 คัดลอกส่งครู", 2000);
+    });
+  }
+
+  function copyChallengeLink() {
+    const url = `${window.location.href.split('?')[0]}?challenger=${encodeURIComponent(playerName)}&cscore=${score}`;
+    navigator.clipboard.writeText(url).then(() => alert("คัดลอกลิงก์ท้าดวลแล้ว! ส่งให้เพื่อนในแชทได้เลย"));
+  }
+
+  function downloadScoreCard() {
+    const c = document.getElementById("score-canvas"), ctx = c.getContext("2d");
+    ctx.fillStyle = "#0032a0"; ctx.fillRect(0, 0, 800, 450);
+    ctx.strokeStyle = "#ffcc00"; ctx.lineWidth = 10; ctx.strokeRect(20, 20, 760, 410);
+    ctx.fillStyle = "#ffcc00"; ctx.font = "bold 28px Prompt, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("เกียรติบัตรแบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย", 400, 85);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 36px Prompt, sans-serif";
+    ctx.fillText(`${selectedAvatar} ${playerName}`, 400, 175);
+    ctx.fillStyle = "#93c5fd"; ctx.font = "bold 32px Prompt, sans-serif";
+    ctx.fillText(`ทำได้ ${score} คะแนน | เวลา ${formatTime(timeVal)}`, 400, 260);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "18px Prompt, sans-serif";
+    ctx.fillText(`บันทึกผลเมื่อ ${new Date().toLocaleDateString('th-TH')}`, 400, 360);
+    const a = document.createElement("a"); a.download = `ผลคะแนน_${playerName}.png`; a.href = c.toDataURL(); a.click();
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById("confetti-canvas"), ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const colors = ["#0032a0", "#ffcc00", "#cc0001", "#ffffff"];
+    const pieces = Array.from({ length: 90 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * -canvas.height, w: 10, h: 10, c: colors[Math.floor(Math.random() * 4)], s: Math.random() * 4 + 2 }));
+    let frames = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => { ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.w, p.h); p.y += p.s; });
+      if (++frames < 150) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
   }
 
   function resetQuiz() {
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("start-screen").classList.remove("hidden");
+  }
+
+  // ==================== แท็บ 2: คลังความรู้ & มินิเกม ====================
+  function showStudyTool(tool) {
+    document.querySelectorAll(".study-panel").forEach(p => p.classList.add("hidden"));
+    document.getElementById(`tool-${tool}`).classList.remove("hidden");
+    if (tool === 'timeline') initTimeline();
+    if (tool === 'matching') initMatchingGame();
+  }
+
+  // 1. Flashcards
+  const flashcards = [
+    { q: "🇮🇳 วัฒนธรรมอินเดีย (ศตวรรษที่ 1-5)", a: "นำศาสนาพราหมณ์-ฮินดูและพุทธ แนวคิดเทวราชา (Raja) พิธีบรมราชาภิเษก คำยืมบาลี-สันสกฤต และโบราณสถานหุบเขาบูจังเข้ามา" },
+    { q: "🕌 วัฒนธรรมอาหรับ (ศตวรรษที่ 13-14)", a: "เผยแพร่ศาสนาอิสลามจนรุ่งเรืองสูงสุดในยุคมะละกา เกิดอักษรยาวี ชุดบาจูมลายู อาหารฮาลาล และสถาปัตยกรรมมัสยิดจาเม็ก" },
+    { q: "🏮 วัฒนธรรมจีน (ศตวรรษที่ 15 และ 19-20)", a: "เกิดกลุ่มลูกผสม 'บาบ๋า-ย่าหยา (เปอรานากัน)' อาหารญอนยา ชุดเคบาย่า เทศกาลตรุษจีน และแรงงานเหมืองดีบุก" },
+    { q: "⛵ โปรตุเกส ฮอลันดา และอังกฤษ", a: "โปรตุเกส (1511) เกิดชาวคริสตัง | ฮอลันดา (1641) สร้างตึกแดง | อังกฤษ (1824) วางระบบกฎหมายคอมมอนลอว์และภาษาอังกฤษ" },
+    { q: "🇹🇭 มรดกวัฒนธรรมไทยในมาเลเซีย", a: "ปรากฏในรัฐตอนเหนือ (กลันตัน ตรังกานู เกดะห์ ปะลิส) มีชุมชนชาวสยาม วัดพุทธ และการแสดงมะโย่ง-หนังตะลุง" }
+  ];
+  let fcIndex = 0, fcFlipped = false;
+  function renderFlashcard() {
+    document.getElementById("fc-side").textContent = fcFlipped ? "ด้านหลัง (สรุปเนื้อหา)" : `การ์ดที่ ${fcIndex+1}/${flashcards.length} (แตะเพื่อพลิก)`;
+    document.getElementById("fc-content").textContent = fcFlipped ? flashcards[fcIndex].a : flashcards[fcIndex].q;
+  }
+  function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+  function nextFlashcard() { fcIndex = (fcIndex + 1) % flashcards.length; fcFlipped = false; renderFlashcard(); }
+  function prevFlashcard() { fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length; fcFlipped = false; renderFlashcard(); }
+  renderFlashcard();
+
+  // 2. Map
+  const mapData = {
+    kedah: "📍 รัฐเกดะห์: พบโบราณสถานใน 'หุบเขาบูจัง (Bujang Valley)' เป็นหลักฐานการเข้ามาของศาสนาพราหมณ์-ฮินดูและพุทธจากอินเดียตั้งแต่ศตวรรษที่ 1-5",
+    kelantan: "📍 รัฐกลันตัน & ปะลิส: พื้นที่ชายแดนติดไทย มีชุมชนชาวสยาม วัดพุทธศิลปะไทย และการแสดงพื้นเมือง 'มะโย่ง' กับ 'หนังตะลุง'",
+    penang: "📍 รัฐปีนัง: ศูนย์กลางสำคัญของวัฒนธรรมจีน-มลายู (เปอรานากัน / บาบ๋า-ย่าหยา) ตึกแถวชิโน-โปรตุกีส และอาหารญอนยา",
+    malacca: "📍 รัฐมะละกา: เมืองท่าประวัติศาสตร์ รุ่งเรืองสูงสุดในยุคสุลต่าน (อาหรับ) และถูกปกครองโดยโปรตุเกส (ชาวคริสตัง) และดัตช์ (โบสถ์ตึกแดง)",
+    kl: "📍 กรุงกัวลาลัมเปอร์: ผสมผสานมัสยิดจาเม็ก (ศิลปะอิสลาม-อาหรับ) กับอาคารสถาปัตยกรรมยุควิกตอเรียของอังกฤษ"
+  };
+  function selectMapPin(el, key) {
+    document.querySelectorAll(".map-pin").forEach(p => p.classList.remove("active"));
+    el.classList.add("active");
+    document.getElementById("map-info").textContent = mapData[key];
+  }
+  document.getElementById("map-info").textContent = mapData.kedah;
+
+  // 3. Timeline Ordering
+  let timelineItems = [
+    { order: 1, text: "🇮🇳 พ่อค้าและพราหมณ์อินเดียเข้ามา (ศตวรรษที่ 1-5)" },
+    { order: 2, text: "🕌 พ่อค้าอาหรับเผยแพร่ศาสนาอิสลาม (ศตวรรษที่ 13-14)" },
+    { order: 3, text: "⛵ โปรตุเกสเข้ายึดครองมะละกา (ค.ศ. 1511)" },
+    { order: 4, text: "🇳🇱 ฮอลันดา (ดัตช์) เข้าปกครองมะละกา (ค.ศ. 1641)" },
+    { order: 5, text: "🇬🇧 อังกฤษเข้าปกครองและวางระบบกฎหมาย (ค.ศ. 1824)" }
+  ];
+  function initTimeline() {
+    timelineItems.sort(() => 0.5 - Math.random());
+    renderTimeline();
+  }
+  function renderTimeline() {
+    document.getElementById("timeline-list").innerHTML = timelineItems.map((item, idx) =>
+      `<div class="timeline-item"><span>${item.text}</span><div>
+        <button class="btn btn-secondary btn-sm" onclick="moveTimeline(${idx}, -1)">⬆️</button>
+        <button class="btn btn-secondary btn-sm" onclick="moveTimeline(${idx}, 1)">⬇️</button>
+      </div></div>`
+    ).join("");
+  }
+  function moveTimeline(idx, dir) {
+    if (idx + dir < 0 || idx + dir >= timelineItems.length) return;
+    [timelineItems[idx], timelineItems[idx + dir]] = [timelineItems[idx + dir], timelineItems[idx]];
+    renderTimeline();
+  }
+  function checkTimeline() {
+    const isCorrect = timelineItems.every((item, idx) => item.order === idx + 1);
+    const res = document.getElementById("timeline-result");
+    res.textContent = isCorrect ? "🎉 ถูกต้องสมบูรณ์! คุณเรียงลำดับประวัติศาสตร์ได้แม่นยำมาก" : "❌ ยังไม่ถูกต้อง ลองสลับลำดับใหม่อีกครั้ง";
+    res.style.color = isCorrect ? "#16a34a" : "#dc2626";
+  }
+
+  // 4. Matching Game
+  const matchPairs = [
+    { term: "Raja / Upacara", nation: "🇮🇳 อินเดีย" },
+    { term: "Baju Melayu / Halal", nation: "🕌 อาหรับ" },
+    { term: "Baba-Nyonya / Kebaya", nation: "🏮 จีน" },
+    { term: "Kristang / A Famosa", nation: "🇵🇹 โปรตุเกส" },
+    { term: "Mak Yong / Wayang Kulit", nation: "🇹🇭 ไทย" }
+  ];
+  let selLeft = null, selRight = null, matchedCount = 0;
+  function initMatchingGame() {
+    selLeft = null; selRight = null; matchedCount = 0;
+    document.getElementById("match-status").textContent = "";
+    const lefts = [...matchPairs].sort(() => 0.5 - Math.random());
+    const rights = [...matchPairs].sort(() => 0.5 - Math.random());
+    document.getElementById("match-left").innerHTML = lefts.map(p => `<button class="match-btn" onclick="pickMatch('L', this, '${p.nation}')">${p.term}</button>`).join("");
+    document.getElementById("match-right").innerHTML = rights.map(p => `<button class="match-btn" onclick="pickMatch('R', this, '${p.nation}')">${p.nation}</button>`).join("");
+  }
+  function pickMatch(side, btn, val) {
+    if (side === 'L') { document.querySelectorAll("#match-left .match-btn").forEach(b => b.classList.remove("selected")); selLeft = { btn, val }; }
+    else { document.querySelectorAll("#match-right .match-btn").forEach(b => b.classList.remove("selected")); selRight = { btn, val }; }
+    btn.classList.add("selected");
+    if (selLeft && selRight) {
+      if (selLeft.val === selRight.val) {
+        sfxCorrect();
+        selLeft.btn.classList.replace("selected", "matched");
+        selRight.btn.classList.replace("selected", "matched");
+        matchedCount++;
+        if (matchedCount === matchPairs.length) document.getElementById("match-status").textContent = "🏆 ยอดเยี่ยม! จับคู่ครบทุกข้อแล้ว";
+      } else {
+        sfxWrong();
+        setTimeout(() => { selLeft?.btn.classList.remove("selected"); selRight?.btn.classList.remove("selected"); }, 300);
+      }
+      selLeft = null; selRight = null;
+    }
+  }
+
+  // 5. Glossary
+  const glossary = [
+    { word: "Raja", mean: "ราชา / กษัตริย์", origin: "บาลี-สันสกฤต (อินเดีย)" },
+    { word: "Waktu", mean: "เวลา", origin: "บาลี-สันสกฤต (อินเดีย)" },
+    { word: "Upacara", mean: "พิธีกรรม", origin: "บาลี-สันสกฤต (อินเดีย)" },
+    { word: "Sekolah", mean: "โรงเรียน", origin: "โปรตุเกส (Escola)" },
+    { word: "Meja", mean: "โต๊ะ", origin: "โปรตุเกส (Mesa)" },
+    { word: "Halal", mean: "สิ่งที่อนุมัติตามหลักศาสนา", origin: "อาหรับ" }
+  ];
+  document.getElementById("glossary-body").innerHTML = glossary.map(g =>
+    `<tr><td><strong>${g.word}</strong></td><td>${g.mean}</td><td>${g.origin}</td><td><button class="btn btn-secondary btn-sm" onclick="speakWord('${g.word}')">🔊</button></td></tr>`
+  ).join("");
+  function speakWord(w) { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(w); u.lang = 'ms-MY'; window.speechSynthesis.speak(u); } }
+
+  // ==================== แท็บ 4: เพิ่มคำถามเอง ====================
+  function addCustomQuestion() {
+    const topic = document.getElementById("new-q-topic").value;
+    const qText = document.getElementById("new-q-text").value.trim();
+    const opts = [0,1,2,3].map(i => document.getElementById(`new-q-opt${i}`).value.trim());
+    const exp = document.getElementById("new-q-exp").value.trim() || "คำถามเพิ่มเติมจากผู้เรียน";
+    if (!qText || opts.some(o => !o)) return alert("กรุณากรอกโจทย์และตัวเลือกให้ครบทั้ง 4 ข้อ");
+
+    const catMap = { "🇮🇳": "อินเดีย", "🕌": "อาหรับ", "🏮": "จีน", "⛵": "ยุโรป", "🇹🇭": "ไทย" };
+    const cat = catMap[topic.slice(0, 2)] || "อินเดีย";
+    const newQ = { cat, topic, question: qText, options: opts, answer: 0, hint: "คำถามที่สร้างเพิ่มเติม", explanation: exp };
+    
+    const saved = JSON.parse(localStorage.getItem("malaysia_custom_q") || "[]");
+    saved.push(newQ);
+    localStorage.setItem("malaysia_custom_q", JSON.stringify(saved));
+    allQuestions.push(newQ);
+    alert("✅ บันทึกคำถามเรียบร้อยแล้ว! คำถามจะถูกสุ่มรวมในเกมทันที");
+    ["new-q-text", "new-q-opt0", "new-q-opt1", "new-q-opt2", "new-q-opt3", "new-q-exp"].forEach(id => document.getElementById(id).value = "");
   }
 </script>
 </body>
