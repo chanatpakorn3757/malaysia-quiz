@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</title>
+  <title>แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย (20 ข้อ)</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
@@ -13,279 +13,137 @@
 <div class="container">
   <div class="header">
     <div class="top-controls">
-      <button class="icon-btn" onclick="changeFontSize(-1)" title="ลดขนาดตัวอักษร">A-</button>
-      <button class="icon-btn" onclick="changeFontSize(1)" title="เพิ่มขนาดตัวอักษร">A+</button>
       <button class="icon-btn" id="sound-toggle" onclick="toggleSound()" title="เปิด/ปิดเสียง">🔊</button>
-      <button class="icon-btn" id="theme-toggle" onclick="cycleTheme()" title="เปลี่ยนธีมสี">🎨</button>
+      <button class="icon-btn" id="theme-toggle" onclick="toggleDarkMode()" title="สลับโหมดมืด/สว่าง">🌙</button>
     </div>
-    <h1>🇲🇾 วัฒนธรรมต่างชาติในมาเลเซีย</h1>
-    <p id="theme-indicator">ธีม: มาเลเซียคลาสสิก | แพลตฟอร์มเรียนรู้พหุวัฒนธรรม</p>
-  </div>
-
-  <div class="nav-tabs">
-    <button class="nav-tab active" onclick="switchTab('play')">🎮 เล่นแบบทดสอบ</button>
-    <button class="nav-tab" onclick="switchTab('study')">📚 คลังความรู้ & มินิเกม</button>
-    <button class="nav-tab" onclick="switchTab('board')">🏆 อันดับ & เหรียญตรา</button>
-    <button class="nav-tab" onclick="switchTab('tools')">🛠️ แชร์ & เพิ่มข้อสอบ</button>
+    <div class="flag-pills">
+      <span>🇮🇳 อินเดีย</span>
+      <span>🕌 อาหรับ</span>
+      <span>🏮 จีน</span>
+      <span>⛵ ยุโรป</span>
+      <span>🇹🇭 ไทย</span>
+    </div>
+    <h1>🇲🇾 แบบทดสอบวัฒนธรรมต่างชาติในมาเลเซีย</h1>
+    <p>ภารกิจพิชิต 20 คำถามพหุวัฒนธรรมแห่งดินแดนเสือเหลือง</p>
   </div>
 
   <div class="content">
-    <!-- ==================== แท็บ 1: เล่นแบบทดสอบ ==================== -->
-    <div id="tab-play">
-      <div id="start-screen">
-        <div id="challenge-banner" class="challenge-banner hidden"></div>
-
-        <div class="xp-bar-box">
-          <span>🎖️ <strong id="user-level-title">Lv.1 ผู้เริ่มต้น</strong></span>
-          <span>⭐ <strong id="user-xp">0</strong> XP</span>
-        </div>
-
-        <div class="grid-2" style="align-items: end; margin-bottom: 10px;">
-          <div>
-            <label>เลือกธีมสีหน้าเว็บ:</label>
-            <select id="theme-selector" onchange="applyTheme(this.value)" style="margin-bottom: 0;">
-              <option value="default">🇲🇾 มาเลเซียคลาสสิก (น้ำเงิน-ทอง)</option>
-              <option value="dark">🌙 โหมดมืดถนอมสายตา (Dark)</option>
-              <option value="emerald">🕌 มรกตอิสลาม (เขียว-ทอง)</option>
-              <option value="peranakan">🏮 เปอรานากัน (บานเย็น-คราม)</option>
-            </select>
-          </div>
-          <div>
-            <label>เลือกอวตารประจำตัว:</label>
-            <div class="avatar-picker" id="avatar-picker" style="margin-bottom: 0;">
-              <span class="avatar-opt selected" onclick="selectAvatar(this, '🐯')">🐯</span>
-              <span class="avatar-opt" onclick="selectAvatar(this, '🌺')">🌺</span>
-              <span class="avatar-opt" onclick="selectAvatar(this, '🕌')">🕌</span>
-              <span class="avatar-opt" onclick="selectAvatar(this, '🏮')">🏮</span>
-              <span class="avatar-opt" onclick="selectAvatar(this, '⛵')">⛵</span>
-              <span class="avatar-opt" onclick="selectAvatar(this, '🐘')">🐘</span>
-            </div>
-          </div>
-        </div>
-
-        <label for="player-name">ชื่อผู้เล่น <span class="required-star">* (จำเป็นต้องกรอก)</span>:</label>
-        <div class="input-wrapper">
-          <input type="text" id="player-name" placeholder="กรอกชื่อ-นามสกุล หรือชื่อเล่น..." oninput="clearNameError()" onkeydown="if(event.key==='Enter') startQuiz()">
-          <button type="button" class="clear-input-btn" onclick="clearPlayerName()" title="ล้างชื่อ">✕</button>
-        </div>
-        <div id="name-error-msg" class="error-text hidden">⚠️ กรุณากรอกชื่อผู้เล่นก่อนเริ่มทำแบบทดสอบ (ห้ามเว้นว่าง)</div>
-
-        <div class="grid-2">
-          <div>
-            <label for="game-mode">เลือกรูปแบบการเล่น:</label>
-            <select id="game-mode" onchange="toggleCategorySelect()">
-              <option value="standard">🎯 โหมดมาตรฐาน (จับเวลา)</option>
-              <option value="category">📂 เลือกเฉพาะหมวดวัฒนธรรม</option>
-              <option value="speed">⚡ Speed Run (ข้อละ 15 วิ)</option>
-              <option value="survival">❤️ เอาชีวิตรอด (หัวใจ 3 ดวง)</option>
-              <option value="pvp">👥 ดวล 2 คนผลัดกันตอบ (1v1)</option>
-            </select>
-          </div>
-          <div id="count-box">
-            <label for="question-count">จำนวนข้อ:</label>
-            <select id="question-count">
-              <option value="5">5 ข้อ</option>
-              <option value="10" selected>10 ข้อ</option>
-              <option value="15">15 ข้อ (ทั้งหมด)</option>
-            </select>
-          </div>
-          <div id="category-box" class="hidden">
-            <label for="category-select">เลือกหมวดหมู่:</label>
-            <select id="category-select">
-              <option value="อินเดีย">🇮🇳 วัฒนธรรมอินเดีย</option>
-              <option value="อาหรับ">🕌 วัฒนธรรมอาหรับ</option>
-              <option value="จีน">🏮 วัฒนธรรมจีน</option>
-              <option value="ยุโรป">⛵ โปรตุเกส ฮอลันดา อังกฤษ</option>
-              <option value="ไทย">🇹🇭 มรดกวัฒนธรรมไทย</option>
-            </select>
-          </div>
-        </div>
-
-        <button class="btn" onclick="startQuiz()">🚀 เริ่มทำแบบทดสอบ</button>
-        <p class="shortcut-hint">💡 คีย์ลัด: กดปุ่มตัวเลข 1-4 เพื่อเลือกคำตอบ และกด Enter เพื่อไปข้อถัดไป</p>
+    <!-- ==================== หน้าเริ่มต้น (กรอกข้อมูลผู้เล่น) ==================== -->
+    <div id="start-screen">
+      <div class="info-banner">
+        📋 <strong>กติกา:</strong> แบบทดสอบมีทั้งหมด <strong>20 ข้อ</strong> (จับเวลาอัตโนมัติ) มีตัวช่วย 50:50, หยุดเวลา, คำใบ้ และปุ่ม <strong>เดิมพัน x2</strong> (ตอบถูก +2 / ตอบผิด -2 คะแนน)
       </div>
 
-      <!-- หน้าจอขณะทำแบบทดสอบ -->
-      <div id="quiz-screen" class="hidden">
-        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-        <div class="meta">
-          <span id="question-counter">ข้อ 1/10</span>
-          <span id="hearts-display" class="hidden">❤️❤️❤️</span>
-          <span id="pvp-turn-badge" class="badge bonus-badge hidden">ตาของ: ผู้เล่น 1</span>
-          <span class="badge timer-badge">⏱️ <span id="timer-display">00:00</span></span>
-          <span id="combo-badge" class="badge combo-badge hidden">🔥 0x</span>
-          <span id="score-counter">คะแนน: 0</span>
-          <button class="btn btn-danger btn-sm" onclick="quitQuiz()" title="ออกจากเกม">✖ ออก</button>
-        </div>
-
-        <div class="lifelines">
-          <button class="lifeline-btn" id="ll-5050" onclick="use5050()">✂️ 50:50</button>
-          <button class="lifeline-btn" id="ll-freeze" onclick="useFreeze()">❄️ หยุดเวลา 10วิ</button>
-          <button class="lifeline-btn" id="ll-hint" onclick="useHint()">💡 คำใบ้</button>
-          <button class="lifeline-btn" id="ll-bet" onclick="toggleBet()">🎲 เดิมพัน x2</button>
-        </div>
-
-        <div style="margin-bottom: 8px;">
-          <span class="badge topic-pill" id="topic-badge">หมวดหมู่</span>
-          <span class="badge bonus-badge hidden" id="mystery-badge">🌟 ข้อโบนัสลับ x3 คะแนน!</span>
-        </div>
-
-        <div class="question-box">
-          <p class="question-text" id="question-text"></p>
-          <button class="btn btn-secondary btn-sm" onclick="speakCurrentQuestion()" title="อ่านออกเสียงโจทย์">🔊 อ่าน</button>
-        </div>
-
-        <div id="hint-box" class="explanation hidden" style="margin-bottom: 12px; border-color: #3b82f6;"></div>
-        <div class="options" id="options-container"></div>
-        <div class="explanation hidden" id="explanation-box"></div>
-        <button class="btn hidden" id="next-btn" style="margin-top: 16px;" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+      <div class="form-group">
+        <label for="player-name">ชื่อ - นามสกุล <span class="req">*</span></label>
+        <input type="text" id="player-name" placeholder="เช่น นายชนาธิป ใจดี" oninput="clearError('player-name', 'err-name')">
+        <div id="err-name" class="error-text hidden">⚠️ กรุณากรอกชื่อ-นามสกุล ห้ามเว้นว่าง</div>
       </div>
 
-      <!-- หน้าสรุปผลคะแนน -->
-      <div id="result-screen" class="hidden">
-        <div style="text-align: center;">
-          <h2 id="result-title" style="margin: 0 0 6px;">สรุปผลการทดสอบ</h2>
-          <p id="result-player" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 6px;"></p>
-          <div id="pvp-winner-box" class="challenge-banner hidden"></div>
-          <div class="score-circle"><span id="final-score">0</span></div>
-          <p id="final-stats" style="font-weight: 600; color: var(--text-muted); margin-bottom: 14px;"></p>
-        </div>
-
-        <div class="analysis-box">
-          <h4 style="margin: 0 0 10px; color: var(--primary);">📊 วิเคราะห์ความแม่นยำรายวัฒนธรรม</h4>
-          <div id="category-breakdown"></div>
-        </div>
-
-        <div class="grid-3" style="margin-bottom: 10px;">
-          <button class="btn btn-success btn-sm" id="copy-result-btn" onclick="copyResultText()">📋 คัดลอกส่งครู</button>
-          <button class="btn btn-warning btn-sm" onclick="downloadScoreCard()">🖼️ โหลดการ์ดรูป</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ พิมพ์ใบงาน</button>
-        </div>
-
-        <div class="grid-2" style="margin-bottom: 12px;">
-          <button class="btn btn-secondary btn-sm" onclick="copyChallengeLink()">⚔️ คัดลอกลิงก์ท้าดวลเพื่อน</button>
-          <button class="btn btn-danger btn-sm hidden" id="toggle-review-btn" onclick="document.getElementById('review-section').classList.toggle('hidden')">
-            🔍 ทบทวนข้อที่ผิด (<span id="wrong-count">0</span>)
-          </button>
-        </div>
-
-        <div id="review-section" class="hidden" style="margin-bottom: 15px;">
-          <h4 style="color: #dc2626; margin: 8px 0;">📝 เฉลยข้อที่ตอบพลาด</h4>
-          <div id="review-list"></div>
-        </div>
-
-        <button class="btn" onclick="resetQuiz()">🔄 เล่นใหม่อีกครั้ง</button>
-      </div>
-    </div>
-
-    <!-- ==================== แท็บ 2: คลังความรู้ & มินิเกม ==================== -->
-    <div id="tab-study" class="hidden">
-      <div class="grid-2" style="margin-bottom: 16px;">
-        <button class="btn btn-sm" onclick="showStudyTool('flashcard')">🗂️ แฟลชการ์ดทบทวน</button>
-        <button class="btn btn-sm" onclick="showStudyTool('map')">🗺️ แผนที่ประวัติศาสตร์</button>
-        <button class="btn btn-sm" onclick="showStudyTool('timeline')">⏳ เกมเรียงไทม์ไลน์</button>
-        <button class="btn btn-sm" onclick="showStudyTool('matching')">🧩 เกมจับคู่คำศัพท์</button>
-        <button class="btn btn-sm" style="grid-column: span 2;" onclick="showStudyTool('glossary')">📖 พจนานุกรมคำยืมภาษามลายู (กดฟังเสียงได้)</button>
-      </div>
-
-      <div id="tool-flashcard" class="study-panel">
-        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">แตะที่การ์ดเพื่อพลิกดูคำอธิบาย</p>
-        <div class="flashcard" onclick="flipFlashcard()">
-          <div id="fc-side" style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 8px;">ด้านหน้า (หัวข้อ)</div>
-          <div id="fc-content" style="font-size: 1.2rem; font-weight: 700;"></div>
-        </div>
-        <div class="grid-2">
-          <button class="btn btn-secondary btn-sm" onclick="prevFlashcard()">⬅️ ก่อนหน้า</button>
-          <button class="btn btn-sm" onclick="nextFlashcard()">ถัดไป ➡️</button>
-        </div>
-      </div>
-
-      <div id="tool-map" class="study-panel hidden">
-        <h4>🗺️ แตะเลือกพื้นที่ในมาเลเซียเพื่อดูอิทธิพลวัฒนธรรม</h4>
-        <div class="map-grid">
-          <div class="map-pin active" onclick="selectMapPin(this, 'kedah')">📍 รัฐเกดะห์ (หุบเขาบูจัง)</div>
-          <div class="map-pin" onclick="selectMapPin(this, 'kelantan')">📍 รัฐกลันตัน & ปะลิส</div>
-          <div class="map-pin" onclick="selectMapPin(this, 'penang')">📍 รัฐปีนัง</div>
-          <div class="map-pin" onclick="selectMapPin(this, 'malacca')">📍 รัฐมะละกา</div>
-          <div class="map-pin" onclick="selectMapPin(this, 'kl')">📍 กรุงกัวลาลัมเปอร์</div>
-        </div>
-        <div id="map-info" class="explanation" style="margin-top: 0;"></div>
-      </div>
-
-      <div id="tool-timeline" class="study-panel hidden">
-        <h4>⏳ เรียงลำดับการเข้ามาของวัฒนธรรม (จากอดีต ➔ ปัจจุบัน)</h4>
-        <div id="timeline-list"></div>
-        <button class="btn btn-success btn-sm" onclick="checkTimeline()">✅ ตรวจคำตอบไทม์ไลน์</button>
-        <p id="timeline-result" style="font-weight: 600; margin-top: 10px;"></p>
-      </div>
-
-      <div id="tool-matching" class="study-panel hidden">
-        <h4>🧩 จับคู่คำสำคัญกับชาติเจ้าของวัฒนธรรม</h4>
-        <div class="match-grid">
-          <div id="match-left" style="display:flex; flex-direction:column; gap:8px;"></div>
-          <div id="match-right" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-        <p id="match-status" style="font-weight: 600; margin-top: 10px; color: #16a34a;"></p>
-        <button class="btn btn-secondary btn-sm" onclick="initMatchingGame()">🔄 สุ่มชุดจับคู่ใหม่</button>
-      </div>
-
-      <div id="tool-glossary" class="study-panel hidden">
-        <h4>📖 พจนานุกรมคำยืมในภาษามลายู</h4>
-        <table>
-          <thead><tr><th>คำภาษามลายู</th><th>ความหมาย</th><th>รากภาษา</th><th>ฟังเสียง</th></tr></thead>
-          <tbody id="glossary-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- ==================== แท็บ 3: อันดับ & เหรียญตรา ==================== -->
-    <div id="tab-board" class="hidden">
-      <h3 style="margin-top: 0; color: var(--primary);">🏅 เหรียญตราความสำเร็จ (Achievements)</h3>
-      <div class="badge-grid" id="achievements-grid" style="margin-bottom: 20px;"></div>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h3 style="margin: 0; color: var(--primary);">🏆 ตารางอันดับ Top 10</h3>
-        <button class="btn btn-danger btn-sm" onclick="clearLeaderboard()">ล้างสถิติ</button>
-      </div>
-      <table>
-        <thead><tr><th>อันดับ</th><th>ผู้เล่น</th><th>คะแนน</th><th>เวลา</th><th>โหมด</th></tr></thead>
-        <tbody id="leaderboard-body"></tbody>
-      </table>
-    </div>
-
-    <!-- ==================== แท็บ 4: แชร์ QR & เพิ่มข้อสอบ ==================== -->
-    <div id="tab-tools" class="hidden">
-      <div class="analysis-box" style="text-align: center; margin-bottom: 20px;">
-        <h3 style="margin-top: 0;">📱 QR Code สำหรับสแกนเข้าเล่นในห้องเรียน</h3>
-        <img id="qr-img" alt="QR Code" style="width: 180px; height: 180px; border: 4px solid white; border-radius: 8px; margin-bottom: 8px;">
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">ให้เพื่อนสแกนเพื่อเปิดหน้าเว็บนี้พร้อมกันทันที</p>
-      </div>
-
-      <h3 style="margin-top: 0;">✍️ แต่งคำถามเพิ่มเข้าคลังข้อสอบ</h3>
-      <label>หมวดหมู่วัฒนธรรม:</label>
-      <select id="new-q-topic">
-        <option value="🇮🇳 การเผยแพร่วัฒนธรรมอินเดีย">🇮🇳 วัฒนธรรมอินเดีย</option>
-        <option value="🕌 การเผยแพร่วัฒนธรรมอาหรับ">🕌 วัฒนธรรมอาหรับ</option>
-        <option value="🏮 วัฒนธรรมจีนในคาบสมุทรมลายู">🏮 วัฒนธรรมจีน</option>
-        <option value="⛵ มรดกโปรตุเกส ฮอลันดา และอังกฤษ">⛵ โปรตุเกส ฮอลันดา อังกฤษ</option>
-        <option value="🇹🇭 มรดกทางวัฒนธรรมของไทยในมาเลเซีย">🇹🇭 มรดกวัฒนธรรมไทย</option>
-      </select>
-      <label>โจทย์คำถาม:</label>
-      <input type="text" id="new-q-text" placeholder="พิมพ์คำถามที่ต้องการสร้าง...">
       <div class="grid-2">
-        <input type="text" id="new-q-opt0" placeholder="ตัวเลือกที่ 1 (คำตอบที่ถูกต้อง ✅)">
-        <input type="text" id="new-q-opt1" placeholder="ตัวเลือกที่ 2 (ตัวลวง)">
-        <input type="text" id="new-q-opt2" placeholder="ตัวเลือกที่ 3 (ตัวลวง)">
-        <input type="text" id="new-q-opt3" placeholder="ตัวเลือกที่ 4 (ตัวลวง)">
+        <div class="form-group">
+          <label for="player-room">ห้อง <span class="req">*</span></label>
+          <input type="text" id="player-room" placeholder="เช่น ม.2/1 หรือ 2/1" oninput="clearError('player-room', 'err-room')">
+          <div id="err-room" class="error-text hidden">⚠️ กรุณากรอกห้องเรียน</div>
+        </div>
+        <div class="form-group">
+          <label for="player-number">เลขที่ <span class="req">*</span></label>
+          <input type="number" id="player-number" min="1" max="99" placeholder="เช่น 15" oninput="clearError('player-number', 'err-number')">
+          <div id="err-number" class="error-text hidden">⚠️ กรุณากรอกเลขที่</div>
+        </div>
       </div>
-      <label>คำอธิบายเฉลย:</label>
-      <input type="text" id="new-q-exp" placeholder="คำอธิบายสั้นๆ เมื่อตอบเสร็จ...">
-      <button class="btn btn-success" onclick="addCustomQuestion()">➕ บันทึกคำถามเข้าสู่เกม</button>
+
+      <button class="btn btn-primary" onclick="startQuiz()">🚀 เริ่มทำแบบทดสอบ (20 ข้อ)</button>
+      <button class="btn btn-secondary" onclick="openLeaderboardScreen()">🏆 ดูตารางอันดับคะแนนทั้งหมด</button>
+    </div>
+
+    <!-- ==================== หน้าทำแบบทดสอบ ==================== -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      
+      <div class="meta-bar">
+        <span class="pill pill-blue" id="question-counter">ข้อที่ 1 / 20</span>
+        <span class="pill pill-red">⏱️ <span id="timer-display">00:00</span></span>
+        <span class="pill pill-gold" id="score-counter">คะแนน: 0</span>
+      </div>
+
+      <div class="lifelines">
+        <button class="lifeline-btn" id="ll-5050" onclick="use5050()">✂️ ตัดช้อยส์ 50:50</button>
+        <button class="lifeline-btn" id="ll-freeze" onclick="useFreeze()">❄️ หยุดเวลา 10 วิ</button>
+        <button class="lifeline-btn" id="ll-hint" onclick="useHint()">💡 คำใบ้</button>
+        <button class="lifeline-btn bet-btn" id="ll-bet" onclick="toggleBet()">🎲 เดิมพัน x2 (ถูก+2 / ผิด-2)</button>
+      </div>
+
+      <div id="bet-warning" class="bet-alert hidden">
+        🔥 <strong>เปิดใช้งานเดิมพัน x2 แล้ว!</strong> ข้อนี้หากตอบถูกจะได้ +2 คะแนน แต่หากตอบผิดจะถูกหัก -2 คะแนน!
+      </div>
+
+      <div class="topic-row">
+        <span class="topic-badge" id="topic-badge">หมวดหมู่</span>
+        <button class="btn-speak" onclick="speakQuestion()" title="ฟังเสียงอ่านโจทย์">🔊 ฟังโจทย์</button>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+      <div id="hint-box" class="hint-box hidden"></div>
+      <div class="options" id="options-container"></div>
+      <div id="explanation-box" class="explanation-box hidden"></div>
+
+      <button class="btn btn-primary hidden" id="next-btn" style="margin-top: 18px;" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+    </div>
+
+    <!-- ==================== หน้าสรุปผลคะแนน & ตารางอันดับทุกคน ==================== -->
+    <div id="result-screen" class="hidden">
+      <div id="summary-card" class="summary-card">
+        <h2 style="margin: 0 0 6px;">🎉 สรุปผลการทำแบบทดสอบ</h2>
+        <p id="result-student-info" class="student-tag"></p>
+        <div class="score-circle">
+          <span id="final-score">0</span>
+          <small>คะแนน</small>
+        </div>
+        <p id="final-detail" class="detail-text"></p>
+        <div class="grid-2" style="margin-top: 14px;">
+          <button class="btn btn-success" id="copy-btn" onclick="copyResultText()">📋 คัดลอกผลส่งครู</button>
+          <button class="btn btn-warning" onclick="downloadScoreCard()">🖼️ โหลดรูปเกียรติบัตร</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="resetToHome()" style="margin-top: 12px;">🏠 กลับหน้าหลัก</button>
+
+      <!-- ตารางอันดับรวมทุกคน -->
+      <div class="leaderboard-box">
+        <div class="lb-header">
+          <div>
+            <h3>🏆 ตารางอันดับผู้เล่นทั้งหมด (<span id="total-players-count">0</span> คน)</h3>
+            <span id="sync-status" class="sync-badge">กำลังโหลดข้อมูล...</span>
+          </div>
+          <button class="btn-refresh" onclick="loadLeaderboard()">🔄 รีเฟรช</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="search-player" placeholder="🔍 ค้นหาชื่อ, ห้อง หรือเลขที่..." oninput="filterLeaderboardTable()">
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 12%;">อันดับ</th>
+                <th style="width: 34%;">ชื่อ - นามสกุล</th>
+                <th style="width: 16%;">ห้อง</th>
+                <th style="width: 12%;">เลขที่</th>
+                <th style="width: 13%;">คะแนน</th>
+                <th style="width: 13%;">เวลา</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <canvas id="score-canvas" width="800" height="450" class="hidden"></canvas>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
