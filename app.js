@@ -1,5 +1,5 @@
 // 🔗 [เชื่อมต่อ Google Sheets] วาง Web App URL ของ Google Apps Script ที่นี่ เพื่อให้ตารางอันดับแสดงคะแนนของทุกคนแบบออนไลน์เรียลไทม์
-const GOOGLE_SHEET_API_URL = "";
+const GOOGLE_SHEET_API_URL = "[https://script.google.com/macros/s/AKfycbxkKd_I8nxNUHSfGQ2sxXpbR2WOmJ4rHatVYDHiZgUSFjlgU1vQXh68uJ1BbWoJa2bOqw/exec](https://script.google.com/macros/s/AKfycbxkKd_I8nxNUHSfGQ2sxXpbR2WOmJ4rHatVYDHiZgUSFjlgU1vQXh68uJ1BbWoJa2bOqw/exec)";
 
 // ==================== คลังข้อสอบ 20 ข้อ (ตัดวงเล็บภาษาอังกฤษในตัวเลือกออกทั้งหมดแล้ว) ====================
 const allQuestions = [
